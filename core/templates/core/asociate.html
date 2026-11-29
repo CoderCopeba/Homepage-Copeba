@@ -31,13 +31,6 @@
         {% endfor %}
       {% else %}
       <h2>Agenda tu cita de asociación</h2>
-      <div class="as-docs">
-        <p class="as-docs-title"><svg><use href="#i-clock"/></svg> El día de tu cita, no olvides llevar:</p>
-        <ul class="as-docs-list">
-          <li><span class="as-docs-ic"><svg><use href="#i-id"/></svg></span><div><b>DPI original</b><small>Vigente y en buen estado</small></div></li>
-          <li><span class="as-docs-ic"><svg><use href="#i-doc"/></svg></span><div><b>Recibo de servicio</b><small>Factura de luz, agua o teléfono</small></div></li>
-        </ul>
-      </div>
       <form method="post" class="as-form" novalidate>
         {% csrf_token %}
         <div class="as-fields">
@@ -52,6 +45,13 @@
         <p class="as-privacy">Tus datos se usarán solo para contactarte y agendar tu cita de asociación.</p>
         <button type="submit" class="btn btn-green">Enviar pre-afiliación<svg><use href="#i-arrow"/></svg></button>
       </form>
+      <div class="as-docs">
+        <p class="as-docs-title"><svg><use href="#i-clock"/></svg> El día de tu cita, no olvides llevar:</p>
+        <ul class="as-docs-list">
+          <li><span class="as-docs-ic"><svg><use href="#i-id"/></svg></span><div><b>DPI original</b><small>Vigente y en buen estado</small></div></li>
+          <li><span class="as-docs-ic"><svg><use href="#i-doc"/></svg></span><div><b>Recibo de servicio</b><small>Factura de luz, agua o teléfono</small></div></li>
+        </ul>
+      </div>
       {% endif %}
     </div>
   </div>
