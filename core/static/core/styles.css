@@ -190,8 +190,11 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 .mv h4{color:var(--green-d);margin-bottom:.3rem}
 .mv p{font-size:.88rem;color:var(--muted)}
 .rounded-img{border-radius:28px;box-shadow:var(--shadow)}
-.values{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin-top:1.2rem}
-.values li{background:#fff;border:1px solid var(--line);padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--green-d)}
+.values-title{margin:1.6rem 0 .2rem;font-size:1.05rem;color:var(--green-d)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem 1.2rem;list-style:none;margin:.8rem 0 0;padding:0}
+.values li{position:relative;padding:.35rem 0 .35rem 1.1rem;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--ink)}
+.values li::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;border-radius:50%;background:var(--green);transform:translateY(-50%)}
+@media (max-width:600px){.values{grid-template-columns:1fr 1fr}}
 
 /* Marquee */
 .respaldo{background:#fff;padding:3rem 0}
