@@ -177,7 +177,8 @@ from .forms import PreafiliacionForm
 
 
 def asociate(request):
-    nombres = [a['nombre'] for a in AGENCIAS]
+    # La Agencia Supermercado es solo una caja junto a la Central: no se ofrece para afiliación.
+    nombres = [a['nombre'] for a in AGENCIAS if a['nombre'] != 'Agencia Supermercado']
     form = PreafiliacionForm(request.POST or None, agencias=nombres)
     if request.method == 'POST' and form.is_valid():
         p = form.save()

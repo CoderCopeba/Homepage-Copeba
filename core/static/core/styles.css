@@ -59,7 +59,6 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 .hero{position:relative;padding:9rem 0 6rem;overflow:hidden;background:radial-gradient(1200px 600px at 10% 0%,#e6f6dc 0%,transparent 60%),radial-gradient(900px 500px at 100% 20%,#fff9cf 0%,transparent 55%),var(--bg)}
 .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
 .b1{width:320px;height:320px;background:radial-gradient(circle,#b8e6a6,transparent 70%);top:-80px;left:-60px}
-.b2{width:220px;height:220px;background:radial-gradient(circle,#fff07a,transparent 70%);bottom:40px;left:38%;animation-delay:-5s}
 .b3{width:260px;height:260px;background:radial-gradient(circle,#9fb4ff,transparent 70%);top:80px;right:-80px;opacity:.35;animation-delay:-9s}
 @keyframes drift{to{transform:translate(40px,30px) scale(1.1)}}
 .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center}
