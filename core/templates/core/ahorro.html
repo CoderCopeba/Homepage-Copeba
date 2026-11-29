@@ -1,0 +1,83 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Ahorro | Cooperativa COPEBA, R.L.{% endblock %}
+{% block content %}
+
+<section class="hero page-hero" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow reveal" data-anim="down">Ahorro seguro</span>
+      <h1 class="page-title reveal" data-anim="up">Si ahorras hoy,<br><span class="grad">tendrás para mañana</span></h1>
+      <p class="lead reveal" data-anim="up" data-delay="100">Construye tu patrimonio desde Q25.00 con cuentas pensadas para cada etapa de tu vida, tasas competitivas y disponibilidad inmediata.</p>
+      <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero abrir una cuenta de ahorro'|urlencode }}" target="_blank" rel="noopener" class="btn btn-green reveal" data-anim="up" data-delay="200"><svg><use href="#i-wa"/></svg>Abrir mi cuenta de ahorro</a>
+    </div>
+    <div class="hero-slider-wrap reveal" data-anim="zoom" data-delay="150">
+      <img src="{% static 'core/img/ahorro.jpg' %}" alt="Ahorro COPEBA" class="ah-hero-img">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal" data-anim="up">
+      <span class="eyebrow">Cuentas de ahorro</span>
+      <h2>Elige la cuenta ideal para tus metas</h2>
+    </div>
+    <div class="ah-cards">
+      {% for c in cuentas %}
+      <article class="card ah-card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
+        <span class="req-icon"><svg><use href="#i-{{ c.icon }}"/></svg></span>
+        <h3>{{ c.nombre }}</h3>
+        <span class="ah-dato">{{ c.dato }}</span>
+        <span class="ah-sub">{{ c.tasa }}</span>
+        <p>{{ c.desc }}</p>
+        <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero información de '|urlencode }}{{ c.nombre|urlencode }}" target="_blank" rel="noopener" class="link">{{ c.cta }}<svg><use href="#i-arrow"/></svg></a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="center reveal" data-anim="up">
+      <span class="eyebrow">Tasas vigentes</span>
+      <h2>¡Ahorra más y mejor!</h2>
+    </div>
+    <div class="rates">
+      {% for a in ahorros %}
+      <div class="rate card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
+        <span class="rate-name">{{ a.nombre }}</span>
+        <div class="rate-big"><small>hasta</small>{{ a.tasa }}<small>anual</small></div>
+        <ul>{% for d in a.detalle %}<li>{{ d }}</li>{% endfor %}</ul>
+        <span class="rate-min">Monto mínimo de apertura: <b>{{ a.minimo }}</b></span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center reveal" data-anim="up">
+      <span class="eyebrow">Requisitos</span>
+      <h2>¿Qué necesitas para abrir tu cuenta?</h2>
+    </div>
+    <div class="ah-req">
+      <div class="card ah-req-box reveal" data-anim="right">
+        <h3><svg class="ic"><use href="#i-id"/></svg>Adultos</h3>
+        <ul class="checks dark">{% for r in req_adultos %}<li><svg><use href="#i-check"/></svg>{{ r }}</li>{% endfor %}</ul>
+      </div>
+      <div class="card ah-req-box reveal" data-anim="left">
+        <h3><svg class="ic"><use href="#i-users"/></svg>Niños</h3>
+        <ul class="checks dark">{% for r in req_ninos %}<li><svg><use href="#i-check"/></svg>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="cta-band reveal" data-anim="zoom" style="margin-top:3rem">
+      <div><h2>¡No esperes más!</h2><p>Sé parte de nuestra comunidad y aprovecha todas las ventajas.</p></div>
+      <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero abrir una cuenta de ahorro'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Abrir mi cuenta</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

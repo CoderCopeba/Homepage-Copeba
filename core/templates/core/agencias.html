@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Agencias | Cooperativa COPEBA, R.L.{% endblock %}
+{% block content %}
+
+<section class="hero page-hero page-hero-sm" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <span class="eyebrow reveal" data-anim="down">Cobertura regional</span>
+    <h1 class="page-title reveal" data-anim="up">Nuestras agencias</h1>
+    <p class="lead reveal" data-anim="up" data-delay="100">Visítanos para tus depósitos, retiros, solicitudes de crédito o asesoría personalizada. Atención de 8:00 AM a 5:00 PM.</p>
+  </div>
+</section>
+
+<section class="section ag-section">
+  <div class="container ag-layout">
+    <div class="ag-list">
+      {% for a in agencias %}
+      <article class="card ag-item reveal{% if forloop.first %} on{% endif %}" data-anim="up" data-embed="{{ a.embed }}" data-name="{{ a.nombre }}" tabindex="0">
+        {% if a.img %}<img src="{% static 'core/img/'|add:a.img|add:'.jpg' %}" alt="{{ a.nombre }}" class="ag-thumb" loading="lazy">
+        {% else %}<div class="ag-thumb ag-thumb-logo"><img src="{% static 'core/img/logo.png' %}" alt=""></div>{% endif %}
+        <div class="ag-info">
+          <span class="eyebrow">Agencia {{ a.n }}{% if a.nota %} · {{ a.nota }}{% endif %}</span>
+          <h3>{{ a.nombre }}</h3>
+          <p><svg class="ic"><use href="#i-pin"/></svg>{{ a.dir }}</p>
+          <p class="ag-meta"><svg class="ic"><use href="#i-clock"/></svg>8:00 AM a 5:00 PM · <svg class="ic"><use href="#i-phone"/></svg>7963-1100</p>
+          <div class="ag-go">
+            <a href="{{ a.gmaps }}" target="_blank" rel="noopener" class="go-btn"><svg><use href="#i-pin"/></svg>Google Maps</a>
+            <a href="{{ a.amaps }}" target="_blank" rel="noopener" class="go-btn go-apple"><svg><use href="#i-pin"/></svg>Apple Maps</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <aside class="ag-side">
+      <div class="card ag-map reveal" data-anim="left">
+        <div class="ag-map-head"><svg class="ic"><use href="#i-pin"/></svg><b id="mapName">{{ agencias.0.nombre }}</b></div>
+        <iframe id="agMap" src="{{ agencias.0.embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de la agencia"></iframe>
+      </div>
+      <div class="card ag-help reveal" data-anim="left" data-delay="150">
+        <img src="{% static 'core/img/hero-atencion.jpg' %}" alt="Atención en agencia" loading="lazy">
+        <h3>Atención directa</h3>
+        <p class="muted">¿Necesitas consultar requisitos o hacer una consulta? Escríbenos por WhatsApp o llámanos al PBX 7963-1100.</p>
+        <a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Chat directo WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container cta-band reveal" data-anim="zoom">
+    <div><h2>Otros servicios en nuestras agencias</h2><p>Pago de energía eléctrica, teléfonos, ventas por catálogo, cancha sintética y alquiler del salón de eventos en la Agencia Supermercado.</p></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const map = document.getElementById('agMap'), name = document.getElementById('mapName');
+  const items = document.querySelectorAll('.ag-item');
+  const pick = it => {
+    items.forEach(i => i.classList.toggle('on', i === it));
+    if (map.src !== it.dataset.embed) map.src = it.dataset.embed;
+    name.textContent = it.dataset.name;
+  };
+  items.forEach(it => {
+    it.addEventListener('click', e => { if (!e.target.closest('a')) pick(it); });
+    it.addEventListener('keydown', e => { if (e.key === 'Enter') pick(it); });
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Tarjeta de Débito VISA | Cooperativa COPEBA, R.L.{% endblock %}
+{% block content %}
+<section class="hero page-hero page-hero-sm" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <span class="eyebrow reveal" data-anim="down">Tarjeta de Débito VISA</span>
+    <h1 class="page-title reveal" data-anim="up">Tu dinero, en cualquier momento y lugar</h1>
+    <p class="lead reveal" data-anim="up" data-delay="100">Retira, compra y controla tu tarjeta desde tu celular.</p>
+  </div>
+</section>
+<!-- VISA + FEDEAPP -->
+<section class="section visa" id="visa">
+  <div class="container split">
+    <div class="visa-img reveal" data-anim="right">
+      <img src="{% static 'core/img/tarjeta.jpg' %}" alt="Tarjeta de Débito VISA COPEBA" class="float" loading="lazy">
+    </div>
+    <div class="reveal" data-anim="left">
+      <span class="eyebrow light">Tarjeta de Débito VISA</span>
+      <h2>Retira y paga en cualquier momento y país</h2>
+      <ul class="checks light">
+        <li><svg><use href="#i-check"/></svg>Más de 2,700 cajeros 5B en Guatemala</li>
+        <li><svg><use href="#i-check"/></svg>Compras en comercios y en línea afiliados a VISA</li>
+        <li><svg><use href="#i-check"/></svg>Gasolineras, restaurantes y tiendas</li>
+        <li><svg><use href="#i-check"/></svg>Paga de forma rápida, segura y fácil</li>
+      </ul>
+      <div class="app-box">
+        <img src="{% static 'core/img/fedeapp.png' %}" alt="App FEDEAPP" loading="lazy">
+        <div>
+          <strong>Ten el control total con FEDEAPP</strong>
+          <p>Consulta saldos, paga préstamos, transfiere a cuentas COPEBA y controla tu tarjeta.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.app.fedecope_app&hl=es_GT" target="_blank" rel="noopener" class="btn btn-yellow">Descargar en Google Play</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

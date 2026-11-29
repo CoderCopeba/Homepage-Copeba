@@ -1,0 +1,164 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Créditos | Cooperativa COPEBA, R.L.{% endblock %}
+{% block content %}
+
+<!-- ENCABEZADO + CARRUSEL DE LÍNEAS -->
+<section class="hero page-hero" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <span class="eyebrow reveal" data-anim="down">Solicita tu préstamo</span>
+    <h1 class="page-title reveal" data-anim="up">Conoce nuestros créditos</h1>
+    <p class="lead reveal" data-anim="up" data-delay="100">En Cooperativa COPEBA, R.L. hacemos realidad tus sueños, con tasas competitivas y cuotas adaptadas a tu capacidad de pago.</p>
+
+    <div class="cr-slider reveal" data-anim="zoom" data-delay="150">
+      <div class="swiper cr-swiper">
+        <div class="swiper-wrapper">
+          {% for l in lineas %}
+          <div class="swiper-slide cr-slide">
+            <div class="cr-img"><img src="{% static 'core/img/cr-'|add:l.slug|add:'.jpg' %}" alt="{{ l.tag }}"></div>
+            <div class="cr-info">
+              <span class="eyebrow">{{ l.tag }}</span>
+              <h2>{{ l.titulo }}</h2>
+              <p class="muted">{{ l.desc }}</p>
+              <div class="cr-facts">
+                <div><small>Seguro sobre préstamo</small><b>Gratuito</b></div>
+                <div><small>Cancelación anticipada</small><b>Sin penalización</b></div>
+              </div>
+              <div class="cr-actions">
+                <a href="#simulador" class="btn btn-green" data-linea="{{ l.tag }}">Simular cuota</a>
+                <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero información del '|urlencode }}{{ l.tag|lower|urlencode }}" target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-wa"/></svg>Consultar</a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="cr-controls">
+          <div class="swiper-pagination cr-pag"></div>
+          <div class="arrows">
+            <button class="arrow cr-prev" aria-label="Anterior"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+            <button class="arrow cr-next" aria-label="Siguiente"><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="chips cr-tabs reveal" data-anim="up">
+      {% for l in lineas %}<li><button data-go="{{ forloop.counter0 }}">{{ l.tag }}</button></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- SIMULADOR -->
+<section class="section" id="simulador">
+  <div class="container">
+    <div class="sim reveal" data-anim="up">
+      <div class="sim-form">
+        <span class="eyebrow">Calculadora interactiva</span>
+        <h2>Simula tu cuota mensual</h2>
+        <p class="muted sim-linea">Línea: <b id="simLinea">{{ lineas.0.tag }}</b></p>
+        <label class="range">
+          <span><b>Monto solicitado</b><output id="outMonto">Q25,000.00</output></span>
+          <input type="range" id="monto" min="1000" max="300000" step="1000" value="25000">
+        </label>
+        <label class="range">
+          <span><b>Plazo en meses</b><output id="outPlazo">24 meses</output></span>
+          <input type="range" id="plazo" min="6" max="120" step="6" value="24">
+        </label>
+      </div>
+      <div class="sim-result card" data-tasa="{{ tasa }}">
+        <span class="eyebrow">Cuota mensual estimada</span>
+        <div class="sim-cuota" id="cuota">Q0.00</div>
+        <div class="sim-break">
+          <div><small>Total de intereses</small><b id="intereses">Q0.00</b></div>
+          <div><small>Total a pagar</small><b id="total">Q0.00</b></div>
+        </div>
+        <p class="sim-note">Cálculo referencial con tasa del {{ tasa }}% mensual sobre saldo. Sujeto a evaluación crediticia.</p>
+        <a href="#" id="simCta" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Solicitar este crédito</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS Y REQUISITOS -->
+<section class="section section-tint">
+  <div class="container split">
+    <div class="benefit-box reveal" data-anim="right">
+      <h3>Beneficios de tu crédito</h3>
+      <ul class="checks">
+        {% for b in beneficios %}<li><svg><use href="#i-check"/></svg>{{ b }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="reveal" data-anim="left">
+      <span class="eyebrow">¿Cómo obtener un crédito?</span>
+      <h2>Solo necesitas</h2>
+      <div class="req-grid">
+        {% for r in requisitos %}
+        <div class="req card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
+          <span class="req-icon"><svg><use href="#i-{{ r.icon }}"/></svg></span>
+          <div><strong>{{ r.titulo }}</strong><span>{{ r.desc }}</span></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal" data-anim="zoom">
+      <div>
+        <h2>Te atendemos de forma personalizada</h2>
+        <p>Escríbenos por WhatsApp al 5181-5595 o llama al PBX 7963-1100.</p>
+      </div>
+      <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero consultar un crédito'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Consultar crédito</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sw = new Swiper('.cr-swiper', {
+    loop: true, speed: 800, effect: 'fade', fadeEffect: { crossFade: true }, grabCursor: true,
+    autoplay: { delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: false },
+    pagination: { el: '.cr-pag', clickable: true },
+    navigation: { nextEl: '.cr-next', prevEl: '.cr-prev' },
+  });
+  const tabs = [...document.querySelectorAll('.cr-tabs button')];
+  const markTab = () => tabs.forEach((t, i) => t.classList.toggle('on', i === sw.realIndex));
+  sw.on('slideChange', markTab); markTab();
+  tabs.forEach(t => t.addEventListener('click', () => sw.slideToLoop(+t.dataset.go)));
+
+  // Simulador (cuota nivelada sobre saldo)
+  const $ = id => document.getElementById(id);
+  const q = n => 'Q' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tasa = parseFloat(document.querySelector('.sim-result').dataset.tasa) / 100;
+  let shown = 0;
+  const paint = el => {
+    const pct = (el.value - el.min) / (el.max - el.min) * 100;
+    el.style.setProperty('--p', pct + '%');
+  };
+  const calc = () => {
+    const P = +$('monto').value, n = +$('plazo').value;
+    const cuota = tasa ? P * tasa / (1 - Math.pow(1 + tasa, -n)) : P / n;
+    $('outMonto').textContent = q(P);
+    $('outPlazo').textContent = n + ' meses';
+    $('intereses').textContent = q(cuota * n - P);
+    $('total').textContent = q(cuota * n);
+    [$('monto'), $('plazo')].forEach(paint);
+    // animación del número
+    const from = shown, t0 = performance.now();
+    const step = t => { const p = Math.min((t - t0) / 400, 1); shown = from + (cuota - from) * p; $('cuota').textContent = q(shown); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+    const msg = `Hola, quiero solicitar un ${$('simLinea').textContent.toLowerCase()} de ${q(P)} a ${n} meses.`;
+    $('simCta').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
+  };
+  ['monto', 'plazo'].forEach(id => $(id).addEventListener('input', calc));
+  document.querySelectorAll('[data-linea]').forEach(b => b.addEventListener('click', () => { $('simLinea').textContent = b.dataset.linea; calc(); }));
+  calc();
+});
+</script>
+{% endblock %}

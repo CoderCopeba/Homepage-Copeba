@@ -1,0 +1,134 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="pill reveal" data-anim="down"><svg><use href="#i-check"/></svg>Totonicapán · PBX 7963-1100</span>
+      <h1 class="reveal" data-anim="up">Bienvenido a <br><span class="grad">tu Cooperativa</span></h1>
+      <p class="hero-name reveal" data-anim="up" data-delay="100">Cooperativa Integral de Ahorro y Crédito Junelik K'aslik Tinimit Barraneché, R.L.</p>
+      <p class="lead reveal" data-anim="up" data-delay="150">Impulsamos tus metas con créditos ágiles, ahorro seguro y respaldo cooperativo.</p>
+      <div class="hero-btns reveal" data-anim="up" data-delay="200">
+        <a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener" class="btn btn-green"><svg><use href="#i-wa"/></svg>WhatsApp directo</a>
+        <a href="{% url 'creditos' %}" class="btn btn-ghost">Explorar créditos</a>
+      </div>
+      <div class="hero-contact reveal" data-anim="up" data-delay="250">
+        <span><svg><use href="#i-pin"/></svg>Calle Principal, Aldea Barraneché, Totonicapán</span>
+        <a href="mailto:info@copeba.com.gt"><svg><use href="#i-mail"/></svg>info@copeba.com.gt</a>
+      </div>
+    </div>
+    <div class="hero-slider-wrap reveal" data-anim="zoom" data-delay="150">
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+          {% for s in hero_slides %}
+          <div class="swiper-slide">
+            <img src="{% static s.img %}" alt="{{ s.title }}">
+            <div class="slide-cap"><small>{{ s.tag }}</small><strong>{{ s.title }}</strong></div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="hero-controls">
+          <div class="swiper-pagination hero-pag"></div>
+          <div class="arrows">
+            <button class="arrow hero-prev" aria-label="Anterior"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+            <button class="arrow hero-next" aria-label="Siguiente"><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40c240 40 480 40 720 0s480-40 720 0v40H0z"/></svg>
+</section>
+
+<!-- CIFRAS -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal" data-anim="up"><strong><span data-count="1990" data-plain>1990</span></strong><span>Al servicio desde</span></div>
+    <div class="stat reveal" data-anim="up" data-delay="100"><strong><span data-count="9">9</span></strong><span>Agencias</span></div>
+    <div class="stat reveal" data-anim="up" data-delay="200"><strong>+<span data-count="2700">2,700</span></strong><span>Cajeros 5B con tu VISA</span></div>
+    <div class="stat reveal" data-anim="up" data-delay="300"><strong>Hasta <span data-count="10">10</span>%</strong><span>Anual en plazo fijo</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section" id="productos">
+  <div class="container">
+    <div class="sec-head">
+      <div class="reveal" data-anim="up">
+        <span class="eyebrow">Soluciones financieras</span>
+        <h2>Conoce nuestros productos y servicios</h2>
+      </div>
+      <div class="arrows reveal" data-anim="right">
+        <button class="arrow prod-prev" aria-label="Anterior"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+        <button class="arrow prod-next" aria-label="Siguiente"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="swiper prod-swiper reveal" data-anim="up" data-delay="100">
+      <div class="swiper-wrapper">
+        {% for p in productos %}
+        <article class="swiper-slide card prod-card">
+          <div class="prod-img"><img src="{% static p.img %}" alt="{{ p.titulo }}" loading="lazy"></div>
+          <div class="prod-body">
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.desc }}</p>
+            <a href="{{ p.href }}" class="link">{{ p.cta }}<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASÓCIATE -->
+<section class="section section-tint" id="asociate">
+  <div class="container split">
+    <div class="reveal" data-anim="right">
+      <span class="eyebrow">Únete a COPEBA</span>
+      <h2>Asóciate hoy mismo</h2>
+      <p class="muted">Al asociarte a Cooperativa COPEBA, R.L. te conviertes en parte de los dueños, con voz y voto, y accedes a todos nuestros productos y servicios.</p>
+      <a href="{% url 'asociate' %}" class="btn btn-green">Iniciar pre-afiliación<svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="req-grid">
+      {% for r in requisitos %}
+      <div class="req card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
+        <span class="req-icon"><svg><use href="#i-{{ r.icon }}"/></svg></span>
+        <div><strong>{{ r.titulo }}</strong><span>{{ r.desc }}</span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS (carrusel automático) -->
+<section class="section">
+  <div class="container">
+    <div class="center reveal" data-anim="up">
+      <span class="eyebrow">Ser asociado vale la pena</span>
+      <h2>Beneficios al asociarte</h2>
+    </div>
+    <div class="swiper ben-swiper reveal" data-anim="up" data-delay="100">
+      <div class="swiper-wrapper">
+        {% for b in beneficios %}
+        <div class="swiper-slide"><img src="{% static 'core/img/'|add:b|add:'.jpg' %}" alt="Beneficio" loading="lazy"></div>
+        {% endfor %}
+      </div>
+      <div class="swiper-pagination ben-pag"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPALDO LEGAL (marquee) -->
+<section class="respaldo">
+  <p class="center eyebrow">Respaldo legal · Afiliados a FECOPE, R.L.</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      {% for r in respaldo %}<img src="{% static 'core/img/'|add:r|add:'.png' %}" alt="{{ r|upper }}" loading="lazy">{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

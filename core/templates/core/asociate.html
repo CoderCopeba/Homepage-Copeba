@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Asóciate | Cooperativa COPEBA, R.L.{% endblock %}
+{% block content %}
+
+<section class="hero page-hero as-hero" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container as-grid">
+    <div>
+      <span class="eyebrow reveal" data-anim="down">Pre-afiliación en línea</span>
+      <h1 class="page-title reveal" data-anim="up">Asóciate a <span class="grad">Cooperativa COPEBA, R.L.</span></h1>
+      <p class="lead reveal" data-anim="up" data-delay="100">Te conviertes en parte de los dueños, con voz y voto, y accedes a todos nuestros productos y servicios.</p>
+
+      <div class="as-summary card reveal" data-anim="up" data-delay="200">
+        <h3>Resumen de apertura inicial</h3>
+        <div class="as-row"><span>Cuenta aportación</span><b>Q110.00</b></div>
+        <div class="as-row"><span>Cuenta de ahorro corriente</span><b>Q25.00</b></div>
+        <div class="as-row as-total"><span>Total inicial</span><b>Q135.00</b></div>
+      </div>
+      <p class="as-docs reveal" data-anim="up" data-delay="250"><b>El día de tu cita, lleva:</b> DPI original y factura de luz, agua o teléfono.</p>
+    </div>
+
+    <div class="card as-form-card reveal" data-anim="left" data-delay="150">
+      {% if messages %}
+        {% for m in messages %}
+        <div class="as-ok">
+          <span class="as-ok-icon"><svg><use href="#i-check"/></svg></span>
+          <h2>¡Solicitud enviada!</h2>
+          <p>{{ m }}</p>
+          <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, acabo de enviar mi pre-afiliación en la página web'|urlencode }}" target="_blank" rel="noopener" class="btn btn-green"><svg><use href="#i-wa"/></svg>Escribirnos por WhatsApp</a>
+        </div>
+        {% endfor %}
+      {% else %}
+      <h2>Agenda tu cita de asociación</h2>
+      <form method="post" class="as-form" novalidate>
+        {% csrf_token %}
+        <div class="as-fields">
+          {% for f in form %}
+          <label class="field{% if f.errors %} has-error{% endif %}">
+            <span>{{ f.label }}</span>
+            {{ f }}
+            {% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}
+          </label>
+          {% endfor %}
+        </div>
+        <p class="as-privacy">Tus datos se usarán solo para contactarte y agendar tu cita de asociación.</p>
+        <button type="submit" class="btn btn-green">Enviar pre-afiliación<svg><use href="#i-arrow"/></svg></button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Solo números en DPI y formato 0000-0000 en teléfono
+const dpi = document.getElementById('id_dpi'), tel = document.getElementById('id_telefono');
+dpi && dpi.addEventListener('input', () => dpi.value = dpi.value.replace(/\D/g, '').slice(0, 13));
+tel && tel.addEventListener('input', () => { const d = tel.value.replace(/\D/g, '').slice(0, 8); tel.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d; });
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}¿Quiénes somos? | Cooperativa COPEBA, R.L.{% endblock %}
+{% block content %}
+<section class="hero page-hero page-hero-sm" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <span class="eyebrow reveal" data-anim="down">¿Quiénes somos?</span>
+    <h1 class="page-title reveal" data-anim="up">Una cooperativa construida por su comunidad</h1>
+    <p class="lead reveal" data-anim="up" data-delay="100">Desde 1990 al servicio de Aldea Barraneché y toda la región.</p>
+  </div>
+</section>
+<!-- QUIÉNES SOMOS -->
+<section class="section section-tint" id="nosotros">
+  <div class="container split">
+    <div class="reveal" data-anim="right">
+      <span class="eyebrow">¿Quiénes somos?</span>
+      <h2>Más de 35 años creciendo con la comunidad</h2>
+      <p class="muted">Nacimos el 11 de septiembre de 1990 en Aldea Barraneché, Totonicapán, gracias a 35 socios fundadores. Empezamos como cooperativa de consumo y en 2014 nos transformamos en cooperativa de ahorro y crédito. Hoy somos COPEBA, R.L.</p>
+      <div class="mv">
+        <div><h4>Misión</h4><p>Promover el desarrollo de nuestros asociados mediante servicios financieros oportunos y de calidad, con equidad de género y étnica.</p></div>
+        <div><h4>Visión</h4><p>Ser una cooperativa líder en servicios financieros y no financieros de calidad, orientados a la población con menor acceso al sistema convencional.</p></div>
+      </div>
+    </div>
+    <div class="reveal" data-anim="left">
+      <img src="{% static 'core/img/hero-equipo.jpg' %}" alt="Equipo y asociados de COPEBA" class="rounded-img" loading="lazy">
+      <ul class="values">
+        <li>Responsabilidad</li><li>Respeto</li><li>Calidad</li><li>Democracia</li><li>Servicio</li><li>Trabajo en equipo</li>
+        <li>Coherencia</li><li>Honestidad</li><li>Solidaridad</li><li>Diversidad</li><li>Participación</li><li>Superación</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
