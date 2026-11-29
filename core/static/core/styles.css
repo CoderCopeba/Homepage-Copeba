@@ -417,3 +417,36 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 .gsel-list li:hover,.gsel-list li.active{background:rgba(21,154,58,.1)}
 .gsel-list li[aria-selected="true"]{color:var(--green);font-weight:700}
 .gsel-list li[aria-selected="true"]::after{content:"✓"}
+
+/* =====================================================================
+   Capa de vidrio (glassmorphism)
+   Solo en elementos que flotan sobre color (manchas, fotos, contenido al hacer scroll).
+   Si el navegador no soporta backdrop-filter, quedan con su fondo blanco original.
+   ===================================================================== */
+:root{
+  --glass-bg:rgba(255,255,255,.62);
+  --glass-bg-strong:rgba(255,255,255,.78);
+  --glass-border:1px solid rgba(255,255,255,.75);
+  --glass-blur:blur(16px) saturate(160%);
+  --glass-shadow:0 12px 32px rgba(16,40,24,.12);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  /* Barra superior al hacer scroll y menú de enlaces */
+  .navbar.scrolled{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:var(--glass-border)}
+  .nav-links{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:var(--glass-border)}
+
+  /* Isla de navegación (barra inferior en el teléfono) */
+  .island{background:var(--glass-bg-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:var(--glass-border)}
+
+  /* Encabezados: etiquetas, marco del carrusel y botones claros */
+  .pill{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:var(--glass-border)}
+  .hero-slider-wrap{background:rgba(255,255,255,.5);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:var(--glass-border)}
+  .btn-ghost{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+  .chips li{background:var(--glass-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+  /* Tarjetas que están dentro de los encabezados con manchas (ej. formulario de Asóciate) */
+  .hero .card,.page-hero .card{background:var(--glass-bg-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:var(--glass-border);box-shadow:var(--glass-shadow)}
+
+  /* Botón de WhatsApp: anillo de vidrio */
+  .wa-float{outline:6px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
