@@ -1,0 +1,8 @@
+{
+  "builds": [
+    { "src": "copeba/wsgi.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "copeba/wsgi.py" }
+  ]
+}
