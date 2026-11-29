@@ -450,3 +450,22 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
   /* Botón de WhatsApp: anillo de vidrio */
   .wa-float{outline:6px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 }
+
+/* ---------- Vidrio más visible (sobre todo en computadora) ---------- */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  /* Reflejo propio del vidrio: brillo diagonal + borde interior luminoso.
+     Así se percibe como vidrio aunque detrás haya poco color. */
+  .navbar.scrolled,.nav-links,.island,.pill,.hero-slider-wrap,.btn-ghost,.chips li,
+  .hero .card,.page-hero .card,.gsel-btn,.gsel-list{
+    background-image:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),var(--glass-shadow);
+  }
+}
+
+/* En pantallas grandes las manchas crecen con la pantalla para que haya color detrás del vidrio */
+@media (min-width:1001px){
+  .blob{opacity:.7;filter:blur(30px)}
+  .b1{width:42vw;height:42vw;max-width:640px;max-height:640px;top:-12vw;left:-10vw}
+  .b3{width:36vw;height:36vw;max-width:560px;max-height:560px;top:2vw;right:-10vw;opacity:.45}
+  :root{--glass-bg:rgba(255,255,255,.5);--glass-bg-strong:rgba(255,255,255,.66)}
+}
