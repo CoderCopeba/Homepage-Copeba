@@ -1,4 +1,4 @@
-:root{
+:root{color-scheme:light;
   --green:#159a3a; --green-d:#0d5c2a; --green-dd:#0a3d1d; --navy:#1d2f8f; --yellow:#f7d900;
   --bg:#f6faf6; --tint:#eef6ef; --ink:#14231a; --muted:#5b6b60; --line:#e3ebe4;
   --r:20px; --shadow:0 10px 30px rgba(13,92,42,.10); --ease:cubic-bezier(.22,.8,.24,1);
@@ -403,3 +403,17 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (max-width:1000px){.as-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.as-fields{grid-template-columns:1fr}.as-form-card{padding:1.4rem}}
+
+/* ---------- Lista desplegable tipo vidrio (reemplaza el selector nativo) ---------- */
+.gsel{position:relative}
+.gsel select{position:absolute;inset:0;opacity:0;pointer-events:none}
+.gsel-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5rem;font:inherit;font-size:.92rem;color:var(--ink,#1a2a1f);text-align:left;padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.gsel-btn::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s;flex:none}
+.gsel.open .gsel-btn,.gsel-btn:focus-visible{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(21,154,58,.12)}
+.gsel.open .gsel-btn::after{transform:translateY(2px) rotate(-135deg)}
+.gsel-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;margin:0;padding:.4rem;list-style:none;max-height:320px;overflow-y:auto;border-radius:16px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 40px rgba(16,40,24,.18);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .2s,transform .2s}
+.gsel.open .gsel-list{opacity:1;transform:none;pointer-events:auto}
+.gsel-list li{padding:.75rem .9rem;border-radius:10px;font-size:.92rem;color:var(--ink,#1a2a1f);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gsel-list li:hover,.gsel-list li.active{background:rgba(21,154,58,.1)}
+.gsel-list li[aria-selected="true"]{color:var(--green);font-weight:700}
+.gsel-list li[aria-selected="true"]::after{content:"✓"}

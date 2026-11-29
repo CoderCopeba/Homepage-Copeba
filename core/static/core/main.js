@@ -85,3 +85,72 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Lista desplegable tipo vidrio: reemplaza visualmente los <select> del formulario
+// (el selector nativo de Android se ve negro en modo oscuro). El <select> real sigue enviándose.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.field select').forEach((sel) => {
+    // El campo viene envuelto en <label>: se cambia a <div> para que los clics en la lista no vayan al select oculto
+    const field = sel.closest('label.field');
+    if (field) {
+      const div = document.createElement('div');
+      div.className = field.className;
+      while (field.firstChild) div.appendChild(field.firstChild);
+      field.replaceWith(div);
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'gsel';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.tabIndex = -1;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gsel-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    if (sel.id) {
+      const lbl = document.querySelector(`label[for="${sel.id}"]`);
+      if (lbl) { lbl.htmlFor = ''; lbl.addEventListener('click', () => btn.focus()); }
+    }
+    const list = document.createElement('ul');
+    list.className = 'gsel-list';
+    list.setAttribute('role', 'listbox');
+    wrap.append(btn, list);
+
+    const items = [...sel.options].map((opt, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.textContent = opt.text;
+      li.addEventListener('click', () => { choose(i); close(); btn.focus(); });
+      list.appendChild(li);
+      return li;
+    });
+    let active = sel.selectedIndex;
+
+    const render = () => {
+      btn.textContent = sel.options[sel.selectedIndex]?.text || '';
+      items.forEach((li, i) => {
+        li.setAttribute('aria-selected', i === sel.selectedIndex);
+        li.classList.toggle('active', i === active);
+      });
+    };
+    const choose = (i) => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); };
+    const open = () => { wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); active = sel.selectedIndex; render(); items[active]?.scrollIntoView({ block: 'nearest' }); };
+    const close = () => { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+
+    btn.addEventListener('click', () => (wrap.classList.contains('open') ? close() : open()));
+    btn.addEventListener('keydown', (e) => {
+      const isOpen = wrap.classList.contains('open');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen) return open();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        render(); items[active].scrollIntoView({ block: 'nearest' });
+      } else if ((e.key === 'Enter' || e.key === ' ') && isOpen) {
+        e.preventDefault(); choose(active); close();
+      } else if (e.key === 'Escape') close();
+    });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+    render();
+  });
+});
