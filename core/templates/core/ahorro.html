@@ -61,6 +61,38 @@
 <section class="section">
   <div class="container">
     <div class="center reveal" data-anim="up">
+      <span class="eyebrow">Ahorrar tiene recompensa</span>
+      <h2>Beneficios de Ahorros</h2>
+    </div>
+    <div class="swiper ben-swiper reveal" data-anim="up" data-delay="100">
+      <div class="swiper-wrapper">
+        {% for img, alt in ben_ahorro %}
+        <div class="swiper-slide"><img src="{% static 'core/img/'|add:img|add:'.jpg' %}" alt="{{ alt }}" loading="lazy"></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="center reveal" data-anim="up">
+      <span class="eyebrow">Ser asociado vale la pena</span>
+      <h2>Beneficios al asociarte</h2>
+    </div>
+    <div class="swiper ben-swiper reveal" data-anim="up" data-delay="100">
+      <div class="swiper-wrapper">
+        {% for img, alt in ben_asociarte %}
+        <div class="swiper-slide"><img src="{% static 'core/img/'|add:img|add:'.jpg' %}" alt="{{ alt }}" loading="lazy"></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center reveal" data-anim="up">
       <span class="eyebrow">Requisitos</span>
       <h2>¿Qué necesitas para abrir tu cuenta?</h2>
     </div>

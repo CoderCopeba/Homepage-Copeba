@@ -2,12 +2,43 @@
 {% load static %}
 {% block title %}Tarjeta de Débito VISA | Cooperativa COPEBA, R.L.{% endblock %}
 {% block content %}
-<section class="hero page-hero page-hero-sm" id="inicio">
+<!-- PROMOCIÓN: nueva tarjeta con diseño propio -->
+<section class="hero page-hero promo-hero" id="inicio">
   <div class="blob b3"></div>
   <div class="container">
-    <span class="eyebrow reveal" data-anim="down">Tarjeta de Débito VISA</span>
-    <h1 class="page-title reveal" data-anim="up">Tu dinero, en cualquier momento y lugar</h1>
-    <p class="lead reveal" data-anim="up" data-delay="100">Retira, compra y controla tu tarjeta desde tu celular.</p>
+    <div class="promo reveal" data-anim="up">
+      <div class="promo-txt">
+        <span class="promo-tag">Muy pronto, nuevo diseño</span>
+        <h1>Tu nueva tarjeta VISA lleva <em>el sello de COPEBA</em></h1>
+        <p>Nuestra tarjeta de débito estrena un diseño propio de la cooperativa. Solicítala lo más pronto posible y sé de los primeros en llevarla.</p>
+        <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero solicitar la nueva tarjeta de débito VISA de COPEBA'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Solicitar mi tarjeta</a>
+        <a href="{% url 'agencias' %}" class="promo-link">O visita tu agencia más cercana<svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="promo-stage">
+        <div class="vcard" role="img" aria-label="Diseño ilustrativo de la nueva tarjeta de débito VISA de COPEBA">
+          <img src="{% static 'core/img/logo.png' %}" alt="" class="vcard-logo">
+          <span class="vcard-tipo">Débito</span>
+          <span class="vcard-chip"></span>
+          <span class="vcard-num">•••• •••• •••• ••••</span>
+          <span class="vcard-nom">Asociado COPEBA</span>
+          <span class="vcard-visa">VISA</span>
+          <svg class="vcard-tejido" aria-hidden="true">
+            <defs>
+              <pattern id="tejido" width="36" height="44" patternUnits="userSpaceOnUse">
+                <rect width="36" height="44" fill="#0d5c2a"/>
+                <path d="M0 0h36v5H0zM0 39h36v5H0z" fill="#1d2f8f"/>
+                <path d="M0 7h36v2H0zM0 35h36v2H0z" fill="#f7d900"/>
+                <path d="M18 11 29 22 18 33 7 22z" fill="#f7d900"/>
+                <path d="M18 16 24 22 18 28 12 22z" fill="#1d2f8f"/>
+                <path d="M0 16 6 22 0 28zM36 16 30 22 36 28z" fill="#fff"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="44" fill="url(#tejido)"/>
+          </svg>
+        </div>
+        <small>Diseño ilustrativo. El diseño final puede variar.</small>
+      </div>
+    </div>
   </div>
 </section>
 <!-- VISA + FEDEAPP -->
