@@ -58,48 +58,84 @@
         <h2>Simula tu cuota mensual</h2>
         <p class="muted sim-linea">Línea: <b id="simLinea">{{ lineas.0.tag }}</b></p>
         <label class="range">
-          <span><b>Monto solicitado</b><output id="outMonto">Q25,000.00</output></span>
-          <input type="range" id="monto" min="1000" max="300000" step="1000" value="25000">
+          <span><b>Monto solicitado</b>
+            <span class="monto-input"><i>Q</i><input type="text" id="montoTxt" inputmode="numeric" autocomplete="off" aria-label="Escribe el monto" value="25,000"></span>
+          </span>
+          <input type="range" id="monto" min="5000" max="{{ monto_max }}" step="5000" value="25000">
+          <small class="monto-hint" id="montoHint">Desliza o escribe el monto (Q1,000 a Q1,000,000)</small>
         </label>
         <label class="range">
-          <span><b>Plazo en meses</b><output id="outPlazo">24 meses</output></span>
-          <input type="range" id="plazo" min="6" max="120" step="6" value="24">
+          <span><b>Plazo</b>
+            <span class="plazo-ctrl">
+              <span class="monto-input"><input type="text" id="plazoTxt" inputmode="numeric" autocomplete="off" aria-label="Escribe el plazo" value="24"></span>
+              <span class="unit-toggle" role="group" aria-label="Unidad del plazo">
+                <button type="button" data-unit="m" class="on">Meses</button>
+                <button type="button" data-unit="a">Años</button>
+              </span>
+            </span>
+          </span>
+          <input type="range" id="plazo" min="1" max="{{ plazo_max }}" step="1" value="24">
+          <small class="monto-hint" id="plazoHint">24 meses = 2 años</small>
         </label>
       </div>
-      <div class="sim-result card" data-tasa="{{ tasa }}">
+      <div class="sim-result card" data-tasa="{{ tasa_anual }}">
         <span class="eyebrow">Cuota mensual estimada</span>
         <div class="sim-cuota" id="cuota">Q0.00</div>
         <div class="sim-break">
           <div><small>Total de intereses</small><b id="intereses">Q0.00</b></div>
           <div><small>Total a pagar</small><b id="total">Q0.00</b></div>
         </div>
-        <p class="sim-note">Cálculo referencial con tasa del {{ tasa }}% mensual sobre saldo. Sujeto a evaluación crediticia.</p>
+        <p class="sim-note">Cálculo referencial con tasa del {{ tasa_anual }}% anual sobre saldo. Monto máximo Q1,000,000.00 y plazo hasta {{ plazo_max }} meses. Sujeto a evaluación crediticia. <b>Con un récord crediticio favorable tu tasa puede mejorar.</b></p>
         <a href="#" id="simCta" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Solicitar este crédito</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BENEFICIOS Y REQUISITOS -->
-<section class="section section-tint">
+<!-- REQUISITOS -->
+<section class="section section-tint" id="requisitos">
+  <div class="container">
+    <div class="req-head reveal" data-anim="up">
+      <span class="eyebrow">¿Cómo obtener un crédito?</span>
+      <h2>Requisitos</h2>
+      <p class="muted">Ten listos estos documentos al visitar tu agencia.</p>
+    </div>
+    <div class="req-grid req-grid-3">
+      {% for r in requisitos %}
+      <div class="req card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
+        <span class="req-icon"><svg><use href="#i-{{ r.icon }}"/></svg></span>
+        <div><strong>{{ r.titulo }}</strong><span>{{ r.desc }}</span></div>
+      </div>
+      {% endfor %}
+    </div>
+    <h3 class="gar-title reveal" data-anim="up">Garantía: presenta <u>una</u> de estas dos</h3>
+    <div class="gar-grid">
+      {% for g in garantias %}
+      <div class="gar card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
+        <span class="gar-icon"><svg><use href="#i-{{ g.icon }}"/></svg></span>
+        <div><strong>{{ g.titulo }}</strong><span>{{ g.desc }}</span></div>
+      </div>
+      {% if forloop.first %}<span class="gar-or">o</span>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS Y ASESORÍA -->
+<section class="section">
   <div class="container split">
     <div class="benefit-box reveal" data-anim="right">
       <h3>Beneficios de tu crédito</h3>
       <ul class="checks">
         {% for b in beneficios %}<li><svg><use href="#i-check"/></svg>{{ b }}</li>{% endfor %}
+        <li><svg><use href="#i-check"/></svg>Con un récord crediticio favorable, tu tasa de interés puede mejorar</li>
       </ul>
     </div>
-    <div class="reveal" data-anim="left">
-      <span class="eyebrow">¿Cómo obtener un crédito?</span>
-      <h2>Solo necesitas</h2>
-      <div class="req-grid">
-        {% for r in requisitos %}
-        <div class="req card reveal" data-anim="up" data-delay="{{ forloop.counter0 }}00">
-          <span class="req-icon"><svg><use href="#i-{{ r.icon }}"/></svg></span>
-          <div><strong>{{ r.titulo }}</strong><span>{{ r.desc }}</span></div>
-        </div>
-        {% endfor %}
-      </div>
+    <div class="advisor card reveal" data-anim="left">
+      <span class="req-icon"><svg><use href="#i-users"/></svg></span>
+      <h2>¿Quieres conversar las condiciones?</h2>
+      <p class="muted">Montos de hasta Q1,000,000.00 y plazos de hasta {{ plazo_max }} meses. Si deseas negociar tasa, plazo o garantía, elige la agencia más cercana y habla con uno de nuestros asesores.</p>
+      <a href="{% url 'agencias' %}" class="btn btn-green"><svg><use href="#i-pin"/></svg>Buscar mi agencia más cercana</a>
     </div>
   </div>
 </section>
@@ -135,17 +171,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Simulador (cuota nivelada sobre saldo)
   const $ = id => document.getElementById(id);
   const q = n => 'Q' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const tasa = parseFloat(document.querySelector('.sim-result').dataset.tasa) / 100;
+  const tasa = parseFloat(document.querySelector('.sim-result').dataset.tasa) / 100 / 12;
   let shown = 0;
   const paint = el => {
     const pct = (el.value - el.min) / (el.max - el.min) * 100;
     el.style.setProperty('--p', pct + '%');
   };
   const calc = () => {
-    const P = +$('monto').value, n = +$('plazo').value;
+    const P = montoVal, n = +$('plazo').value;
     const cuota = tasa ? P * tasa / (1 - Math.pow(1 + tasa, -n)) : P / n;
-    $('outMonto').textContent = q(P);
-    $('outPlazo').textContent = n + ' meses';
     $('intereses').textContent = q(cuota * n - P);
     $('total').textContent = q(cuota * n);
     [$('monto'), $('plazo')].forEach(paint);
@@ -156,7 +190,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const msg = `Hola, quiero solicitar un ${$('simLinea').textContent.toLowerCase()} de ${q(P)} a ${n} meses.`;
     $('simCta').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
   };
-  ['monto', 'plazo'].forEach(id => $(id).addEventListener('input', calc));
+  // Monto: barra o campo de texto, siempre entre MIN y MAX
+  const MIN = 1000, MAX = {{ monto_max }};
+  const fmt = n => n.toLocaleString('en-US');
+  let montoVal = +$('monto').value;
+  const txt = $('montoTxt'), hint = $('montoHint');
+  const setHint = (msg, warn) => { hint.textContent = msg; hint.classList.toggle('warn', !!warn); };
+  const defHint = 'Desliza o escribe el monto (Q1,000 a Q1,000,000)';
+  $('monto').addEventListener('input', e => {
+    montoVal = +e.target.value; txt.value = fmt(montoVal); setHint(defHint); calc();
+  });
+  txt.addEventListener('input', () => {
+    let n = parseInt(txt.value.replace(/[^0-9]/g, ''), 10) || 0;
+    if (n > MAX) { n = MAX; setHint('El monto máximo es Q1,000,000.00', true); }
+    else if (n < MIN) setHint('El monto mínimo es Q1,000.00', true);
+    else setHint(defHint);
+    txt.value = n ? fmt(n) : '';
+    $('monto').value = n;
+    if (n >= MIN) { montoVal = n; calc(); }
+  });
+  txt.addEventListener('blur', () => {
+    if (montoVal < MIN || !txt.value) { montoVal = Math.max(MIN, parseInt(txt.value.replace(/[^0-9]/g, ''), 10) || MIN); }
+    txt.value = fmt(montoVal); $('monto').value = montoVal; setHint(defHint); calc();
+  });
+  txt.addEventListener('focus', () => txt.select());
+  // Plazo: barra (en meses) o campo de texto en meses o años
+  const PMAX = {{ plazo_max }};
+  const pTxt = $('plazoTxt'), pHint = $('plazoHint'), units = [...document.querySelectorAll('.unit-toggle button')];
+  let unit = 'm';
+  const yrs = m => { const a = Math.floor(m / 12), r = m % 12; return (a ? a + (a === 1 ? ' año' : ' años') : '') + (a && r ? ' y ' : '') + (r ? r + (r === 1 ? ' mes' : ' meses') : ''); };
+  const plazoHint = (m, warn) => {
+    pHint.textContent = warn || (m + (m === 1 ? ' mes' : ' meses') + (m >= 12 ? ' = ' + yrs(m) : '') + ' · máximo ' + PMAX + ' meses (10 años)');
+    pHint.classList.toggle('warn', !!warn);
+    units[1].disabled = m < 12 && unit === 'm';   // la opción de años aparece al pasar de 12 meses
+  };
+  const showPlazo = m => { pTxt.value = unit === 'a' ? +(m / 12).toFixed(1) : m; };
+  const setUnit = u => {
+    unit = u; units.forEach(b => b.classList.toggle('on', b.dataset.unit === u));
+    showPlazo(+$('plazo').value); plazoHint(+$('plazo').value);
+  };
+  units.forEach(b => b.addEventListener('click', () => setUnit(b.dataset.unit)));
+  $('plazo').addEventListener('input', e => { showPlazo(+e.target.value); plazoHint(+e.target.value); calc(); });
+  pTxt.addEventListener('input', () => {
+    const v = parseFloat(pTxt.value.replace(',', '.').replace(/[^0-9.]/g, '')) || 0;
+    let m = Math.round(unit === 'a' ? v * 12 : v), warn = '';
+    if (m > PMAX) { m = PMAX; warn = 'El plazo máximo es ' + PMAX + ' meses (10 años)'; showPlazo(m); }
+    if (m >= 1) { $('plazo').value = m; calc(); }
+    plazoHint(Math.max(m, 1), warn || (m < 1 && pTxt.value ? 'El plazo mínimo es 1 mes' : ''));
+  });
+  pTxt.addEventListener('blur', () => { const m = +$('plazo').value; showPlazo(m); plazoHint(m); });
+  pTxt.addEventListener('focus', () => pTxt.select());
+  plazoHint(+$('plazo').value);
   document.querySelectorAll('[data-linea]').forEach(b => b.addEventListener('click', () => { $('simLinea').textContent = b.dataset.linea; calc(); }));
   calc();
 });

@@ -13,7 +13,7 @@
       <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero abrir una cuenta de ahorro'|urlencode }}" target="_blank" rel="noopener" class="btn btn-green reveal" data-anim="up" data-delay="200"><svg><use href="#i-wa"/></svg>Abrir mi cuenta de ahorro</a>
     </div>
     <div class="hero-slider-wrap reveal" data-anim="zoom" data-delay="150">
-      <img src="{% static 'core/img/ahorro.jpg' %}" alt="Ahorro COPEBA" class="ah-hero-img">
+      <img src="{% static 'core/img/ahorro.png' %}" alt="Ahorro COPEBA" class="ah-hero-img">
     </div>
   </div>
 </section>
@@ -30,11 +30,56 @@
         <span class="req-icon"><svg><use href="#i-{{ c.icon }}"/></svg></span>
         <h3>{{ c.nombre }}</h3>
         <span class="ah-dato">{{ c.dato }}</span>
-        <span class="ah-sub">{{ c.tasa }}</span>
-        <p>{{ c.desc }}</p>
+        <ul class="checks dark ah-list">{% for i in c.lista %}<li><svg><use href="#i-check"/></svg>{{ i }}</li>{% endfor %}</ul>
+        <a href="#simulador" class="ah-sim-link" data-sim="{{ c.sim }}">Simular mi ahorro</a>
         <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero información de '|urlencode }}{{ c.nombre|urlencode }}" target="_blank" rel="noopener" class="link">{{ c.cta }}<svg><use href="#i-arrow"/></svg></a>
       </article>
       {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOR DE AHORRO -->
+<section class="section" id="simulador">
+  <div class="container">
+    <div class="sim reveal" data-anim="up">
+      <div class="sim-form">
+        <span class="eyebrow">Calculadora interactiva</span>
+        <h2>Simula tu ahorro</h2>
+        <div class="ah-types" role="group" aria-label="Tipo de cuenta">
+          {% for k, t in sim_ahorro.items %}<button type="button" data-sim="{{ k }}"{% if forloop.first %} class="on"{% endif %}>{{ t.nombre|cut:"Ahorro " }}</button>{% endfor %}
+        </div>
+        <label class="range">
+          <span><b>Monto inicial</b>
+            <span class="monto-input"><i>Q</i><input type="text" id="ahMonto" inputmode="numeric" autocomplete="off" value="1,000"></span>
+          </span>
+          <small class="monto-hint" id="ahMontoHint"></small>
+        </label>
+        <label class="range" id="ahAporteRow">
+          <span><b>Depósito mensual</b>
+            <span class="monto-input"><i>Q</i><input type="text" id="ahAporte" inputmode="numeric" autocomplete="off" value="200"></span>
+          </span>
+          <small class="monto-hint">Lo que piensas depositar cada mes (no obligatorio).</small>
+        </label>
+        <div class="range">
+          <span><b>Plazo</b></span>
+          <div class="ah-plazos" id="ahPlazos"></div>
+          <div id="ahLibre">
+            <input type="range" id="ahMeses" min="1" max="120" step="1" value="12">
+            <small class="monto-hint" id="ahMesesHint"></small>
+          </div>
+        </div>
+      </div>
+      <div class="sim-result card">
+        <span class="eyebrow">Saldo estimado al final</span>
+        <div class="sim-cuota" id="ahSaldo">Q0.00</div>
+        <div class="sim-break">
+          <div><small>Total depositado</small><b id="ahDepositado">Q0.00</b></div>
+          <div><small>Intereses ganados</small><b id="ahInteres">Q0.00</b></div>
+        </div>
+        <p class="sim-note" id="ahNota"></p>
+        <a href="#" id="ahCta" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Quiero abrir esta cuenta</a>
+      </div>
     </div>
   </div>
 </section>
@@ -95,13 +140,14 @@
     <div class="center reveal" data-anim="up">
       <span class="eyebrow">Requisitos</span>
       <h2>¿Qué necesitas para abrir tu cuenta?</h2>
+      <p class="muted">Lleva estos documentos a tu agencia más cercana.</p>
     </div>
     <div class="ah-req">
-      <div class="card ah-req-box reveal" data-anim="right">
+      <div class="card ah-req-box gar reveal" data-anim="right">
         <h3><svg class="ic"><use href="#i-id"/></svg>Adultos</h3>
         <ul class="checks dark">{% for r in req_adultos %}<li><svg><use href="#i-check"/></svg>{{ r }}</li>{% endfor %}</ul>
       </div>
-      <div class="card ah-req-box reveal" data-anim="left">
+      <div class="card ah-req-box gar reveal" data-anim="left">
         <h3><svg class="ic"><use href="#i-users"/></svg>Niños</h3>
         <ul class="checks dark">{% for r in req_ninos %}<li><svg><use href="#i-check"/></svg>{{ r }}</li>{% endfor %}</ul>
       </div>
@@ -112,4 +158,81 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+{{ sim_ahorro|json_script:"simAhorro" }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const D = JSON.parse(document.getElementById('simAhorro').textContent);
+  const $ = id => document.getElementById(id);
+  const q = n => 'Q' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const num = el => parseInt(el.value.replace(/[^0-9]/g, ''), 10) || 0;
+  const fmtIn = el => { const n = num(el); el.value = n ? n.toLocaleString('en-US') : ''; };
+  const yrs = m => { const a = Math.floor(m / 12), r = m % 12; return (a ? a + (a === 1 ? ' año' : ' años') : '') + (a && r ? ' y ' : '') + (r ? r + (r === 1 ? ' mes' : ' meses') : ''); };
+  let tipo = 'corriente', plazo = 0;
+
+  const setTipo = k => {
+    tipo = k; const t = D[k];
+    document.querySelectorAll('.ah-types button').forEach(b => b.classList.toggle('on', b.dataset.sim === k));
+    $('ahAporteRow').hidden = !t.aporte;
+    $('ahLibre').hidden = !t.libre;
+    const pl = $('ahPlazos'); pl.innerHTML = '';
+    if (!t.libre) {
+      Object.entries(t.tasas).forEach(([m, r], i, arr) => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.innerHTML = `<b>${+m === 12 ? '1 año' : m + ' meses'}</b><small>${r}% anual</small>`;
+        b.onclick = () => { plazo = +m; [...pl.children].forEach(x => x.classList.toggle('on', x === b)); calc(); };
+        pl.appendChild(b);
+        if (i === arr.length - 1) b.click();
+      });
+    }
+    if (num($('ahMonto')) < t.minimo) { $('ahMonto').value = t.minimo.toLocaleString('en-US'); }
+    calc();
+  };
+
+  const calc = () => {
+    const t = D[tipo];
+    const P = num($('ahMonto')), A = t.aporte ? num($('ahAporte')) : 0;
+    const meses = t.libre ? +$('ahMeses').value : plazo;
+    const tasa = t.libre ? t.tasas['0'] : t.tasas[String(plazo)];
+    const hint = $('ahMontoHint');
+    hint.textContent = 'Mínimo de apertura: ' + q(t.minimo);
+    hint.classList.toggle('warn', P < t.minimo);
+    if (t.libre) {
+      $('ahMesesHint').textContent = meses + (meses === 1 ? ' mes' : ' meses') + (meses >= 12 ? ' = ' + yrs(meses) : '');
+      const el = $('ahMeses'); el.style.setProperty('--p', (meses - 1) / 119 * 100 + '%');
+    }
+    // Saldo mes a mes. Corriente/Infantil: capitaliza cada 3 meses. Plazo fijo y acumulativo: interés al vencimiento.
+    const rm = tasa / 100 / 12;
+    let saldo = P, interes = 0, pendiente = 0;
+    for (let m = 1; m <= meses; m++) {
+      if (m > 1) saldo += A;
+      const i = saldo * rm;
+      if (t.libre) { pendiente += i; if (m % 3 === 0 || m === meses) { saldo += pendiente; interes += pendiente; pendiente = 0; } }
+      else interes += i;
+    }
+    if (!t.libre) saldo += interes;
+    const depositado = P + A * Math.max(meses - 1, 0);
+    $('ahSaldo').textContent = q(saldo);
+    $('ahDepositado').textContent = q(depositado);
+    $('ahInteres').textContent = q(interes);
+    $('ahNota').textContent = `Cálculo referencial: ${t.nombre} al ${tasa}% anual` +
+      (t.libre ? ', capitalizable trimestral.' : ', intereses al vencimiento.') +
+      ' Las tasas pueden variar; confírmalas en tu agencia.';
+    const msg = `Hola, quiero abrir una cuenta de ${t.nombre} con ${q(P)}` + (A ? ` y depósitos de ${q(A)} al mes` : '') + ` a ${yrs(meses)}.`;
+    $('ahCta').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
+  };
+
+  document.querySelectorAll('.ah-types button').forEach(b => b.addEventListener('click', () => setTipo(b.dataset.sim)));
+  document.querySelectorAll('.ah-sim-link').forEach(a => a.addEventListener('click', () => setTipo(a.dataset.sim)));
+  ['ahMonto', 'ahAporte'].forEach(id => {
+    const el = $(id);
+    el.addEventListener('input', () => { if (num(el) > 10000000) el.value = '10000000'; fmtIn(el); calc(); });
+    el.addEventListener('focus', () => el.select());
+  });
+  $('ahMeses').addEventListener('input', calc);
+  setTipo('corriente');
+});
+</script>
 {% endblock %}

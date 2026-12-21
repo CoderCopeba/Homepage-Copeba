@@ -10,8 +10,8 @@
       <div class="promo-txt">
         <span class="promo-tag">Muy pronto, nuevo diseño</span>
         <h1>Tu nueva tarjeta VISA lleva <em>el sello de COPEBA</em></h1>
-        <p>Nuestra tarjeta de débito estrena un diseño propio de la cooperativa. Solicítala lo más pronto posible y sé de los primeros en llevarla.</p>
-        <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero solicitar la nueva tarjeta de débito VISA de COPEBA'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Solicitar mi tarjeta</a>
+        <p>Nuestra tarjeta de débito estrena un diseño propio de la cooperativa. <b>¿Ya tienes tarjeta COPEBA? Cámbiala por la nueva totalmente gratis.</b> Y si aún no tienes, solicítala aquí.</p>
+        <a href="#solicitar" class="btn btn-yellow"><svg><use href="#i-card"/></svg>Solicitar mi tarjeta</a>
         <a href="{% url 'agencias' %}" class="promo-link">O visita tu agencia más cercana<svg><use href="#i-arrow"/></svg></a>
       </div>
       <div class="promo-stage">
@@ -41,6 +41,62 @@
     </div>
   </div>
 </section>
+
+<!-- SOLICITUD DE TARJETA -->
+<section class="section section-tint" id="solicitar">
+  <div class="container split tj-split">
+    <div class="reveal" data-anim="right">
+      <span class="eyebrow">Nueva tarjeta VISA COPEBA</span>
+      <h2>Pide la tuya en 1 minuto</h2>
+      <div class="tj-opts">
+        <div class="gar card">
+          <span class="gar-icon"><svg><use href="#i-card"/></svg></span>
+          <div><strong>¿Ya tienes tarjeta? Cámbiala gratis</strong><span>Si tienes la tarjeta de débito actual, te la cambiamos por la nueva <b>sin ningún costo</b>.</span></div>
+        </div>
+        <div class="gar card">
+          <span class="gar-icon"><svg><use href="#i-join"/></svg></span>
+          <div><strong>¿Aún no tienes? Solicítala</strong><span>Si eres asociado y quieres tu primera tarjeta, llena el formulario y te avisamos cuando esté lista.</span></div>
+        </div>
+      </div>
+      <p class="muted tj-nota">Al recogerla en tu agencia presenta tu DPI vigente. Si es un cambio, lleva también tu tarjeta actual.</p>
+    </div>
+
+    <div class="card as-form-card reveal" data-anim="left">
+      {% if messages %}
+        {% for m in messages %}
+        <div class="as-ok">
+          <span class="as-ok-icon"><svg><use href="#i-check"/></svg></span>
+          <h2>¡Solicitud recibida!</h2>
+          <p>{{ m }}</p>
+          <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, acabo de solicitar la nueva tarjeta VISA en la página web'|urlencode }}" target="_blank" rel="noopener" class="btn btn-green"><svg><use href="#i-wa"/></svg>Escribirnos por WhatsApp</a>
+        </div>
+        {% endfor %}
+      {% else %}
+      <h2>Solicitar mi tarjeta</h2>
+      <form method="post" action="#solicitar" class="as-form" novalidate>
+        {% csrf_token %}
+        <div class="tj-tipo{% if form.tipo.errors %} has-error{% endif %}">
+          {% for r in form.tipo %}
+          <label class="tj-radio">{{ r.tag }}<span>{{ r.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="as-fields">
+          {% for f in form %}{% if f.name != 'tipo' %}
+          <label class="field{% if f.errors %} has-error{% endif %}">
+            <span>{{ f.label }}</span>
+            {{ f }}
+            {% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}
+          </label>
+          {% endif %}{% endfor %}
+        </div>
+        <p class="as-privacy">Tus datos se usarán solo para gestionar tu tarjeta y avisarte cuando esté lista.</p>
+        <button type="submit" class="btn btn-green">Enviar solicitud<svg><use href="#i-arrow"/></svg></button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
 <!-- VISA + FEDEAPP -->
 <section class="section visa" id="visa">
   <div class="container split">
@@ -68,4 +124,58 @@
   </div>
 </section>
 
+<!-- BANCA EN LÍNEA: APP COPEBA (próximamente) -->
+<section class="section" id="app">
+  <div class="container">
+    <div class="app-soon reveal" data-anim="zoom">
+      <div class="app-soon-txt">
+        <span class="promo-tag">Banca en línea · Próximamente</span>
+        <h2>Descarga la app COPEBA</h2>
+        <p>Con el <b>año nuevo 2027 se vienen cosas nuevas</b>: nuestra propia app, la nueva tarjeta VISA y mucho más para que manejes tus ahorros y créditos desde tu teléfono.</p>
+        <ul class="app-soon-list">
+          <li><svg><use href="#i-check"/></svg>App COPEBA</li>
+          <li><svg><use href="#i-check"/></svg>Nueva tarjeta VISA</li>
+          <li><svg><use href="#i-check"/></svg>Y mucho más</li>
+        </ul>
+        {% if app_url %}
+        <a href="{{ app_url }}" target="_blank" rel="noopener" class="btn btn-yellow">Descargar la app COPEBA</a>
+        {% else %}
+        <span class="btn btn-soon" aria-disabled="true">Disponible en 2027</span>
+        {% endif %}
+      </div>
+      <div class="app-soon-phone" aria-hidden="true">
+        <div class="phone">
+          <span class="phone-notch"></span>
+          <div class="phone-screen">
+            <div class="ph-top"><img src="{% static 'core/img/logo.png' %}" alt=""><span class="ph-bell"></span></div>
+            <small class="ph-hi">Hola, asociado 👋</small>
+            <div class="ph-balance">
+              <small>Saldo disponible</small>
+              <b>Q ••••••</b>
+              <span class="ph-card"></span>
+            </div>
+            <div class="ph-actions">
+              <span><i><svg><use href="#i-piggy"/></svg></i>Ahorro</span>
+              <span><i><svg><use href="#i-credit"/></svg></i>Créditos</span>
+              <span><i><svg><use href="#i-card"/></svg></i>Tarjeta</span>
+              <span><i><svg><use href="#i-pin"/></svg></i>Agencias</span>
+            </div>
+            <div class="ph-list"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <span class="ph-badge">Llega en 2027</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Solo números en DPI y formato 0000-0000 en teléfono
+const dpi = document.getElementById('id_dpi'), tel = document.getElementById('id_telefono');
+dpi && dpi.addEventListener('input', () => dpi.value = dpi.value.replace(/\D/g, '').slice(0, 13));
+tel && tel.addEventListener('input', () => { const d = tel.value.replace(/\D/g, '').slice(0, 8); tel.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d; });
+</script>
 {% endblock %}

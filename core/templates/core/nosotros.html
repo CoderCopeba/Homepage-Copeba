@@ -50,7 +50,8 @@
 <section class="section qs-block{% cycle ' section-tint' '' %}" id="historia-{{ forloop.counter }}">
   <div class="container split{% if forloop.counter|divisibleby:2 %} qs-rev{% endif %}">
     <div class="qs-img reveal" data-anim="{% if forloop.counter|divisibleby:2 %}left{% else %}right{% endif %}">
-      <img src="{% static h.img %}" alt="{{ h.alt }}" loading="lazy">
+      {% if h.img %}<img src="{% static h.img %}" alt="{{ h.alt }}" loading="lazy">
+      {% else %}<div class="qs-year" aria-hidden="true"><b>{{ h.anio }}</b><span>{{ h.anio_txt|default:h.eyebrow }}</span></div>{% endif %}
     </div>
     <div class="reveal" data-anim="{% if forloop.counter|divisibleby:2 %}right{% else %}left{% endif %}">
       <span class="eyebrow">{{ h.eyebrow }}</span>

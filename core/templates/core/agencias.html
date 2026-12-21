@@ -17,7 +17,7 @@
     <div class="ag-list">
       {% for a in agencias %}
       <article class="card ag-item reveal{% if forloop.first %} on{% endif %}" data-anim="up" data-embed="{{ a.embed }}" data-name="{{ a.nombre }}" tabindex="0">
-        {% if a.img %}<img src="{% static 'core/img/'|add:a.img|add:'.jpg' %}" alt="{{ a.nombre }}" class="ag-thumb" loading="lazy">
+        {% if a.img %}<img src="{% static 'core/img/'|add:a.img|add:'.webp' %}" alt="{{ a.nombre }}" class="ag-thumb" loading="lazy">
         {% else %}<div class="ag-thumb ag-thumb-logo"><img src="{% static 'core/img/logo.png' %}" alt=""></div>{% endif %}
         <div class="ag-info">
           <span class="eyebrow">Agencia {{ a.n }}{% if a.nota %} · {{ a.nota }}{% endif %}</span>
@@ -39,7 +39,7 @@
         <iframe id="agMap" src="{{ agencias.0.embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de la agencia"></iframe>
       </div>
       <div class="card ag-help reveal" data-anim="left" data-delay="150">
-        <img src="{% static 'core/img/hero-atencion.jpg' %}" alt="Atención en agencia" loading="lazy">
+        <img src="{% static 'core/img/foto-escritorio.jpg' %}" alt="Atención en agencia" loading="lazy">
         <h3>Atención directa</h3>
         <p class="muted">¿Necesitas consultar requisitos o hacer una consulta? Escríbenos por WhatsApp o llámanos al PBX 7963-1100.</p>
         <a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Chat directo WhatsApp</a>

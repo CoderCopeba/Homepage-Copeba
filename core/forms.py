@@ -1,6 +1,6 @@
 import re
 from django import forms
-from .models import Preafiliacion
+from .models import Preafiliacion, SolicitudTarjeta
 
 
 class PreafiliacionForm(forms.ModelForm):
@@ -47,3 +47,12 @@ class PreafiliacionForm(forms.ModelForm):
         if a not in dict(self.fields['agencia'].widget.choices):
             raise forms.ValidationError('Selecciona una agencia.')
         return a
+
+
+class SolicitudTarjetaForm(PreafiliacionForm):
+    """Mismas validaciones de nombre, DPI, teléfono y agencia que la pre-afiliación."""
+
+    class Meta(PreafiliacionForm.Meta):
+        model = SolicitudTarjeta
+        fields = ['tipo', 'nombre', 'dpi', 'telefono', 'agencia']
+        widgets = {**PreafiliacionForm.Meta.widgets, 'tipo': forms.RadioSelect()}

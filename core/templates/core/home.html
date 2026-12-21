@@ -25,7 +25,8 @@
         <div class="swiper-wrapper">
           {% for s in hero_slides %}
           <div class="swiper-slide">
-            <img src="{% static s.img %}" alt="{{ s.title }}">
+            <img class="slide-bg" src="{% static s.img %}" alt="" aria-hidden="true">
+            <img class="slide-img" src="{% static s.img %}" alt="{{ s.title }}">
             <div class="slide-cap"><small>{{ s.tag }}</small><strong>{{ s.title }}</strong></div>
           </div>
           {% endfor %}
