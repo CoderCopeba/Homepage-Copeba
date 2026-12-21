@@ -18,6 +18,8 @@
         <div class="vcard" role="img" aria-label="Diseño ilustrativo de la nueva tarjeta de débito VISA de COPEBA">
           <img src="{% static 'core/img/logo.png' %}" alt="" class="vcard-logo">
           <span class="vcard-tipo">Débito</span>
+          <span class="vcard-circ"></span>
+          <svg class="vcard-quetzal" aria-hidden="true"><use href="#i-quetzal"/></svg>
           <span class="vcard-chip"></span>
           <span class="vcard-num">•••• •••• •••• ••••</span>
           <span class="vcard-nom">Asociado COPEBA</span>
@@ -25,11 +27,11 @@
           <svg class="vcard-tejido" aria-hidden="true">
             <defs>
               <pattern id="tejido" width="36" height="44" patternUnits="userSpaceOnUse">
-                <rect width="36" height="44" fill="#0d5c2a"/>
-                <path d="M0 0h36v5H0zM0 39h36v5H0z" fill="#1d2f8f"/>
-                <path d="M0 7h36v2H0zM0 35h36v2H0z" fill="#f7d900"/>
-                <path d="M18 11 29 22 18 33 7 22z" fill="#f7d900"/>
-                <path d="M18 16 24 22 18 28 12 22z" fill="#1d2f8f"/>
+                <rect width="36" height="44" fill="#007a00"/>
+                <path d="M0 0h36v5H0zM0 39h36v5H0z" fill="#001c6b"/>
+                <path d="M0 7h36v2H0zM0 35h36v2H0z" fill="#fff800"/>
+                <path d="M18 11 29 22 18 33 7 22z" fill="#fff800"/>
+                <path d="M18 16 24 22 18 28 12 22z" fill="#001c6b"/>
                 <path d="M0 16 6 22 0 28zM36 16 30 22 36 28z" fill="#fff"/>
               </pattern>
             </defs>
@@ -152,7 +154,7 @@
             <div class="ph-balance">
               <small>Saldo disponible</small>
               <b>Q ••••••</b>
-              <span class="ph-card"></span>
+              <span class="ph-card"></span><svg class="ph-quetzal" aria-hidden="true"><use href="#i-quetzal"/></svg>
             </div>
             <div class="ph-actions">
               <span><i><svg><use href="#i-piggy"/></svg></i>Ahorro</span>
