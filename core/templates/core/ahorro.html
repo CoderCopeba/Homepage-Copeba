@@ -10,7 +10,7 @@
       <span class="eyebrow reveal" data-anim="down">Ahorro seguro</span>
       <h1 class="page-title reveal" data-anim="up">Si ahorras hoy,<br><span class="grad">tendrás para mañana</span></h1>
       <p class="lead reveal" data-anim="up" data-delay="100">Construye tu patrimonio desde Q25.00 con cuentas pensadas para cada etapa de tu vida, tasas competitivas y disponibilidad inmediata.</p>
-      <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero abrir una cuenta de ahorro'|urlencode }}" target="_blank" rel="noopener" class="btn btn-green reveal" data-anim="up" data-delay="200"><svg><use href="#i-wa"/></svg>Abrir mi cuenta de ahorro</a>
+      <div class="reveal" data-anim="up" data-delay="200">{% include 'core/_abrir_cuenta.html' with texto='Abrir mi cuenta de ahorro' %}</div>
     </div>
     <div class="hero-slider-wrap reveal" data-anim="zoom" data-delay="150">
       <img src="{% static 'core/img/ahorro.png' %}" alt="Ahorro COPEBA" class="ah-hero-img">
@@ -184,7 +184,7 @@
     </div>
     <div class="cta-band reveal" data-anim="zoom" style="margin-top:3rem">
       <div><h2>¡No esperes más!</h2><p>Sé parte de nuestra comunidad y aprovecha todas las ventajas.</p></div>
-      <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero abrir una cuenta de ahorro'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Abrir mi cuenta</a>
+      {% include 'core/_abrir_cuenta.html' with texto='Abrir mi cuenta' clase='btn-yellow' %}
     </div>
   </div>
 </section>

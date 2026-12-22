@@ -90,6 +90,22 @@ document.addEventListener('DOMContentLoaded', () => {
 // (el selector nativo de Android se ve negro en modo oscuro). El <select> real sigue enviándose.
 document.addEventListener('DOMContentLoaded', () => {
 
+
+  // "Abrir mi cuenta": elegir agencia y abrir el WhatsApp de su Atención al Cliente
+  document.querySelectorAll('[data-abrir]').forEach((box) => {
+    const btn = box.querySelector('.abrir-btn'), panel = box.querySelector('.abrir-panel');
+    const sel = box.querySelector('select'), ir = box.querySelector('.abrir-ir');
+    btn.addEventListener('click', () => { panel.hidden = false; btn.hidden = true; panel.querySelector('.gsel-btn')?.click(); });
+    sel.addEventListener('change', () => {
+      const ok = !!sel.value;
+      ir.classList.toggle('is-off', !ok); ir.setAttribute('aria-disabled', String(!ok));
+      if (!ok) { ir.href = '#'; return; }
+      const ag = sel.options[sel.selectedIndex].text;
+      ir.href = `https://wa.me/${sel.value}?text=` + encodeURIComponent(`Hola, quiero abrir una cuenta de ahorro en ${ag}.`);
+      window.open(ir.href, '_blank', 'noopener');
+    });
+    ir.addEventListener('click', (e) => { if (ir.classList.contains('is-off')) { e.preventDefault(); panel.querySelector('.gsel-btn')?.click(); } });
+  });
   // Asesores por agencia: mostrar el panel de la agencia elegida
   document.querySelectorAll('[data-asesores]').forEach((box) => {
     const sel = box.querySelector('select');

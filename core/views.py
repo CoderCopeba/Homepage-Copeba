@@ -17,9 +17,6 @@ PRODUCTOS = [
     {'titulo': 'Agencias', 'desc': 'Atención cercana en Totonicapán, San Marcos y Huehuetenango.', 'img': 'core/img/edificio.webp', 'cta': 'Ver ubicaciones', 'href': '/agencias/'},
 ]
 
-CREDITOS = ['Compra de terreno', 'Gastos personales', 'Compra de vehículo', 'Comercio',
-            'Consolidación de deudas', 'Construcción o remodelación de vivienda', 'Agricultura']
-
 AHORROS = [
     {'nombre': 'Plazo fijo', 'minimo': 'Q1,000.00', 'tasa': '10%', 'detalle': ['3 meses: 7%', '6 meses: 8%', '1 año: 10%']},
     {'nombre': 'Acumulativo', 'minimo': 'Q1,000.00', 'tasa': '7.5%', 'detalle': ['6 meses: 6.5%', '1 año: 7.5%']},
@@ -35,9 +32,9 @@ REQUISITOS = [
 ]
 
 
+# 'n' es el código oficial de la agencia (el código 2 ya no se usa).
 AGENCIAS = [
     {'n': 1, 'nombre': 'Agencia Central', 'dir': 'Calle Principal, Aldea Barraneché, Totonicapán', 'img': 'ag-central', 'nota': 'Edificio administrativo'},
-    {'n': 2, 'nombre': 'Agencia Supermercado', 'dir': 'Calle Principal, Aldea Barraneché, Totonicapán', 'img': 'ag-supermercado', 'nota': 'Supermercado y salón de eventos en alquiler'},
     {'n': 3, 'nombre': 'Agencia La Esperanza', 'dir': 'Aldea La Esperanza, Totonicapán', 'img': 'ag-esperanza'},
     {'n': 4, 'nombre': 'Agencia Chimente', 'dir': 'Aldea Chimente, Totonicapán', 'img': 'ag-chimente'},
     {'n': 5, 'nombre': 'Agencia Totonicapán', 'dir': 'Municipio de Totonicapán, a un costado de la terminal de buses', 'img': 'ag-totonicapan'},
@@ -59,12 +56,14 @@ ASESORES = {
     ],
     'Agencia La Esperanza': [
         ('Ottoniel Francisco Álvarez Barreno', '37644552'),
+        ('Rodolfo José Lacán Menchú', '30937399'),
     ],
     'Agencia La Concordia': [
-        ('Rodolfo José Lacán Menchú', '30937399'),
+        ('Ottoniel Francisco Álvarez Barreno', '37644552'),
     ],
     'Agencia San Rafael Pie de la Cuesta': [
         ('Luis Alberto García Barrios', '37607407'),
+        ('Carlos Galindo Agustín Guzmán', '56524115'),
     ],
     'Agencia Chimente': [
         ('Axel Misael Ajché Sapón', '37641796'),
@@ -87,25 +86,30 @@ ISR_INTERESES = 10
 
 # WhatsApp de Atención al Cliente por agencia (8 dígitos). Mientras no se tenga el
 # número de una agencia, se usa el WhatsApp general.
-ATENCION_CLIENTE = {}
+ATENCION_CLIENTE = {
+    'Agencia Central': '51815595',
+    'Agencia La Esperanza': '31371426',
+    'Agencia Chimente': '39583326',
+    'Agencia Totonicapán': '31808494',
+    'Agencia San Rafael Pie de la Cuesta': '37607407',
+    'Agencia La Concordia': '38660666',
+    'Agencia San Pedro Soloma': '48930571',
+    'Agencia San Juan Ixcoy': '53950808',
+}
 
 
 def atencion_por_agencia():
     out = []
     for a in AGENCIAS:
-        if a['nombre'] == 'Agencia Supermercado':
-            continue
         wa = '502' + ATENCION_CLIENTE[a['nombre']] if a['nombre'] in ATENCION_CLIENTE else WHATSAPP
         out.append({'agencia': a['nombre'], 'wa': wa, 'tel': f'{wa[3:7]}-{wa[7:]}'})
     return out
 
 
 def asesores_por_agencia():
-    """Las 8 agencias de atención (sin la caja del supermercado) con sus asesores."""
+    """Las 8 agencias con sus asesores."""
     out = []
     for a in AGENCIAS:
-        if a['nombre'] == 'Agencia Supermercado':
-            continue
         gente = [{'nombre': n or 'Asesor de créditos', 'tel': f'{t[:4]}-{t[4:]}', 'wa': f'502{t}'}
                  for n, t in ASESORES.get(a['nombre'], [])]
         out.append({'agencia': a['nombre'], 'dir': a['dir'], 'asesores': gente})
@@ -121,8 +125,6 @@ def home(request):
         'whatsapp': WHATSAPP,
         'hero_slides': HERO_SLIDES,
         'productos': PRODUCTOS,
-        'creditos': CREDITOS,
-        'ahorros': AHORROS,
         'requisitos': REQUISITOS,
         'beneficios': BENEFICIOS,
         'agencias': AGENCIAS,
@@ -191,20 +193,12 @@ def creditos(request):
     })
 
 
-def _page(template, page):
-    def view(request):
-        return render(request, f'core/{template}.html', {
-            'page': page, 'whatsapp': WHATSAPP, 'ahorros': AHORROS, 'agencias': AGENCIAS,
-        })
-    return view
-
-
 # Enlace de la app COPEBA en la tienda: vacío mientras no esté publicada (se muestra "Próximamente").
 APP_COPEBA_URL = ''
 
 
 def visa(request):
-    nombres = [a['nombre'] for a in AGENCIAS if a['nombre'] != 'Agencia Supermercado']
+    nombres = [a['nombre'] for a in AGENCIAS]
     form = SolicitudTarjetaForm(request.POST or None, agencias=nombres)
     if request.method == 'POST' and form.is_valid():
         t = form.save()
@@ -225,7 +219,7 @@ HISTORIA = [
         'Los fundadores se reunieron con el propósito de fundar una cooperativa en la comunidad, ya que en ese entonces no existía. Después de varias reuniones, los promotores de salud, junto con el estudiante practicante de medicina y el técnico de salud rural, se reunieron el 11 de septiembre con 27 vecinos de la comunidad para celebrar la primera asamblea general, y decidieron fundar una cooperativa de consumo diario básico.',
         'El 16 de octubre de 1990 se instaló la primera venta de artículos de consumo básico, con un capital de tres mil quetzales (Q3,000.00) aportado por los 35 socios fundadores de la cooperativa. Se instaló en la casa de la asociada Manuela María Aguilar Tumax, donde permaneció 5 años.',
     ]},
-    {'eyebrow': '1991 – 1993', 'titulo': 'Registro de la cooperativa', 'img': 'core/img/qs-registro.jpg',
+    {'eyebrow': '1991 – 1993', 'titulo': 'Registro de la cooperativa', 'img': 'core/img/qs-registro-36.jpg',
      'alt': "Actividad navideña frente a la Cooperativa Integral de Consumo Junelik K'aslik Tinimit", 'parrafos': [
         'El 25 de abril de 1991 se inscribió en el Registro del Instituto Nacional de Cooperativas (INACOP), en la Ciudad Capital, bajo el número 175, libro 1, folio 175 de Inscripción de Cooperativas de Consumo.',
         "El 6 de octubre de 1993 se compró un predio de terreno de una cuerda, con aportación adicional y préstamo de los asociados, donde se construyó la nueva sede central de la Cooperativa Integral de Ahorro y Crédito \"Junelik K'aslik Tinimit Barraneché\", R.L. (Pueblo siempre vivo), COPEBA, R.L.",
@@ -245,12 +239,13 @@ HISTORIA = [
         'El 30 de agosto de 2014 se realizó una asamblea general extraordinaria para tratar la reforma de los estatutos de la cooperativa. El motivo principal fue cambiar de actividad principal y de nombre: pasar de consumo diario a ahorro y crédito.',
         "El cambio de actividad y nombre se publicó en el diario oficial y en otro de mayor circulación del país el 3 de septiembre de 2014. El 10 de octubre de 2014 se aprobó la adopción de estatutos, y quedó oficialmente registrada en INACOP, en la Ciudad Capital, en el libro 01, folio No. 133, registro No. 193, con el nombre Cooperativa Integral de Ahorro y Crédito \"Junelik K'aslik Tinimit Barraneché\", Responsabilidad Limitada, que se identifica como COPEBA, R.L.",
     ]},
-    {'eyebrow': '2021 – hoy', 'titulo': 'Más cerca de ti', 'anio': '8', 'anio_txt': 'agencias', 'parrafos': [
+    {'eyebrow': '2021 – hoy', 'titulo': 'Más cerca de ti', 'img': 'core/img/qs-colaboradores.jpg',
+     'alt': 'Equipo de colaboradores de COPEBA, R.L. frente a la agencia', 'parrafos': [
         'Desde 2021 hemos abierto nuevas agencias en La Esperanza, Chimente, Totonicapán, San Rafael Pie de la Cuesta (San Marcos), La Concordia y San Pedro Soloma (Huehuetenango), además de una ventanilla con horario extendido de lunes a domingo.',
         'Hoy celebramos 36 años al servicio de nuestros asociados y seguimos creciendo para llegar a más comunidades.',
     ]},
-    {'eyebrow': 'Una nueva etapa', 'titulo': 'Nuevo edificio corporativo', 'img': 'core/img/qs-nuevo-edificio.webp',
-     'alt': 'Diseño del nuevo edificio corporativo de COPEBA, R.L.', 'parrafos': [
+    {'eyebrow': 'Una nueva etapa', 'titulo': 'Nuevo edificio corporativo', 'img': 'core/img/qs-edificio-real.jpg',
+     'alt': 'Nuevo edificio corporativo de COPEBA, R.L.', 'parrafos': [
         'Con la inauguración de este nuevo edificio, COPEBA, R.L. reafirma su compromiso de seguir creciendo y fortaleciéndose como una institución financiera sólida y confiable al servicio de su comunidad.',
         'Este hito marca el inicio de una nueva etapa en la historia de la cooperativa, llena de oportunidades y desafíos que serán enfrentados con la misma pasión y determinación que han caracterizado a COPEBA, R.L. desde sus inicios.',
     ]},
@@ -292,7 +287,7 @@ CUENTAS_AHORRO = [
     {'icon': 'piggy', 'nombre': 'Ahorro Corriente', 'dato': '3% anual', 'cta': 'Abrir cuenta', 'sim': 'corriente',
      'lista': ['Apertura desde Q25.00', 'Capitalizable trimestral', 'Retira cuando quieras en agencias',
                'Disponible con tu Tarjeta de Débito VISA']},
-    {'icon': 'credit', 'nombre': 'Plazo Fijo', 'dato': 'Hasta 10% anual', 'cta': 'Consultar tasas', 'sim': 'fijo',
+    {'icon': 'credit', 'nombre': 'Plazo Fijo', 'dato': 'Hasta 10% anual', 'cta': 'Ahorra ya', 'sim': 'fijo',
      'lista': ['Mínimo Q1,000.00', '3 meses: 7% anual', '6 meses: 8% anual', '1 año: 10% anual']},
     {'icon': 'coin', 'nombre': 'Ahorro Acumulativo', 'dato': 'Hasta 7.5% anual', 'cta': 'Empezar a ahorrar', 'sim': 'acumulativo',
      'lista': ['Mínimo Q1,000.00', 'Depósitos constantes cada mes', '6 meses: 6.5% anual', '1 año: 7.5% anual']},
@@ -378,8 +373,7 @@ from .forms import PreafiliacionForm, SolicitudTarjetaForm
 
 
 def asociate(request):
-    # La Agencia Supermercado es solo una caja junto a la Central: no se ofrece para afiliación.
-    nombres = [a['nombre'] for a in AGENCIAS if a['nombre'] != 'Agencia Supermercado']
+    nombres = [a['nombre'] for a in AGENCIAS]
     form = PreafiliacionForm(request.POST or None, agencias=nombres)
     if request.method == 'POST' and form.is_valid():
         p = form.save()

@@ -1,0 +1,14 @@
+{# Botón "abrir cuenta": pide la agencia y abre el WhatsApp de Atención al Cliente. Parámetros: texto, clase. #}
+<div class="abrir" data-abrir>
+  <button type="button" class="btn {{ clase|default:'btn-green' }} abrir-btn"><svg><use href="#i-wa"/></svg>{{ texto }}</button>
+  <div class="abrir-panel" hidden>
+    <div class="field">
+      <span>Selecciona tu agencia más cercana</span>
+      <select aria-label="Agencia">
+        <option value="">¿Cuál es tu agencia más cercana?</option>
+        {% for a in atencion %}<option value="{{ a.wa }}">{{ a.agencia }}</option>{% endfor %}
+      </select>
+    </div>
+    <a href="#" target="_blank" rel="noopener" class="btn btn-green abrir-ir is-off" aria-disabled="true"><svg><use href="#i-wa"/></svg>Continuar en WhatsApp</a>
+  </div>
+</div>

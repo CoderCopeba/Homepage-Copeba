@@ -74,7 +74,7 @@
   <div class="container split tj-split">
     <div class="reveal" data-anim="right">
       <span class="eyebrow">Nueva tarjeta VISA COPEBA</span>
-      <h2>Pide la tuya en 1 minuto</h2>
+      <h2>Solicita la tuya</h2>
       <div class="tj-opts">
         <div class="gar card">
           <span class="gar-icon"><svg><use href="#i-card"/></svg></span>
@@ -144,7 +144,10 @@
         <div>
           <strong>Ten el control total con FEDEAPP</strong>
           <p>Consulta saldos, paga préstamos, transfiere a cuentas COPEBA y controla tu tarjeta.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.app.fedecope_app&hl=es_GT" target="_blank" rel="noopener" class="btn btn-yellow">Descargar en Google Play</a>
+          <div class="store-btns">
+            <a href="https://play.google.com/store/apps/details?id=com.app.fedecope_app&hl=es_GT" target="_blank" rel="noopener" class="btn btn-yellow">Google Play</a>
+            <a href="https://apps.apple.com/gt/app/id6736670121" target="_blank" rel="noopener" class="btn btn-yellow">App Store</a>
+          </div>
         </div>
       </div>
     </div>
@@ -168,7 +171,10 @@
         {% if app_url %}
         <a href="{{ app_url }}" target="_blank" rel="noopener" class="btn btn-yellow">Descargar la app COPEBA</a>
         {% else %}
-        <span class="btn btn-yellow btn-app" aria-disabled="true"><svg><use href="#i-phoneapp"/></svg>Descargar la app COPEBA</span>
+        <div class="store-btns">
+          <span class="btn btn-yellow btn-app" aria-disabled="true"><svg><use href="#i-phoneapp"/></svg>Google Play</span>
+          <span class="btn btn-yellow btn-app" aria-disabled="true"><svg><use href="#i-phoneapp"/></svg>App Store</span>
+        </div>
         <small class="app-soon-nota">Disponible a partir de 2027</small>
         {% endif %}
       </div>
