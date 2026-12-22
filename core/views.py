@@ -34,8 +34,6 @@ REQUISITOS = [
     {'icon': 'piggy', 'titulo': 'Ahorro corriente', 'desc': 'Q25.00'},
 ]
 
-BENEFICIOS = ['ben-ahorros', 'ben-seguro', 'ben-premios', 'ben-vida', 'ben-prestamos',
-              'ben-estados', 'ben-sorteos', 'ben-asambleas', 'ben-mobiliario']
 
 AGENCIAS = [
     {'n': 1, 'nombre': 'Agencia Central', 'dir': 'Calle Principal, Aldea Barraneché, Totonicapán', 'img': 'ag-central', 'nota': 'Edificio administrativo'},
@@ -43,11 +41,76 @@ AGENCIAS = [
     {'n': 3, 'nombre': 'Agencia La Esperanza', 'dir': 'Aldea La Esperanza, Totonicapán', 'img': 'ag-esperanza'},
     {'n': 4, 'nombre': 'Agencia Chimente', 'dir': 'Aldea Chimente, Totonicapán', 'img': 'ag-chimente'},
     {'n': 5, 'nombre': 'Agencia Totonicapán', 'dir': 'Municipio de Totonicapán, a un costado de la terminal de buses', 'img': 'ag-totonicapan'},
-    {'n': 6, 'nombre': 'Agencia San Rafael P.C.', 'dir': 'Calle Concepción, San Rafael Pie de la Cuesta, San Marcos', 'img': 'ag-sanrafael'},
+    {'n': 6, 'nombre': 'Agencia San Rafael Pie de la Cuesta', 'dir': 'Calle Concepción, San Rafael Pie de la Cuesta, San Marcos', 'img': 'ag-sanrafael'},
     {'n': 7, 'nombre': 'Agencia La Concordia', 'dir': 'Aldea La Concordia, Totonicapán', 'img': 'ag-concordia'},
     {'n': 8, 'nombre': 'Agencia San Pedro Soloma', 'dir': 'San Pedro Soloma, Huehuetenango', 'img': None},
     {'n': 9, 'nombre': 'Agencia San Juan Ixcoy', 'dir': 'San Juan Ixcoy, Huehuetenango', 'img': None},
 ]
+
+# Asesores por agencia (teléfono a 8 dígitos). Las agencias sin asesores muestran los
+# contactos generales mientras se completan los datos.
+ASESORES = {
+    'Agencia Central': [
+        ('Felipe Otoniel Saquic Cochoy', '34823212'),
+        ('Byron Santiago Gutiérrez Aguilar', '53950648'),
+        ('William Leonardo García Tax', '53930846'),
+        ('Mardoqueo Francisco Esún Menchú', '39623903'),
+        ('Carlos Antonio Daniel Sulugui Vicente', '37643495'),
+    ],
+    'Agencia La Esperanza': [
+        ('Ottoniel Francisco Álvarez Barreno', '37644552'),
+    ],
+    'Agencia La Concordia': [
+        ('Rodolfo José Lacán Menchú', '30937399'),
+    ],
+    'Agencia San Rafael Pie de la Cuesta': [
+        ('Luis Alberto García Barrios', '37607407'),
+    ],
+    'Agencia Chimente': [
+        ('Axel Misael Ajché Sapón', '37641796'),
+    ],
+    'Agencia Totonicapán': [
+        ('Jimmy Estuardo Gutiérrez Tzul', '37647298'),
+    ],
+    'Agencia San Pedro Soloma': [
+        ('José Samuel Osorio Tomás', '30937492'),
+    ],
+    # Número de la agencia; el nombre del asesor se agrega cuando esté asignado.
+    'Agencia San Juan Ixcoy': [
+        ('', '53950627'),
+    ],
+}
+
+
+# Retención de ISR sobre los intereses de ahorro (%). Confirmar con contabilidad.
+ISR_INTERESES = 10
+
+# WhatsApp de Atención al Cliente por agencia (8 dígitos). Mientras no se tenga el
+# número de una agencia, se usa el WhatsApp general.
+ATENCION_CLIENTE = {}
+
+
+def atencion_por_agencia():
+    out = []
+    for a in AGENCIAS:
+        if a['nombre'] == 'Agencia Supermercado':
+            continue
+        wa = '502' + ATENCION_CLIENTE[a['nombre']] if a['nombre'] in ATENCION_CLIENTE else WHATSAPP
+        out.append({'agencia': a['nombre'], 'wa': wa, 'tel': f'{wa[3:7]}-{wa[7:]}'})
+    return out
+
+
+def asesores_por_agencia():
+    """Las 8 agencias de atención (sin la caja del supermercado) con sus asesores."""
+    out = []
+    for a in AGENCIAS:
+        if a['nombre'] == 'Agencia Supermercado':
+            continue
+        gente = [{'nombre': n or 'Asesor de créditos', 'tel': f'{t[:4]}-{t[4:]}', 'wa': f'502{t}'}
+                 for n, t in ASESORES.get(a['nombre'], [])]
+        out.append({'agencia': a['nombre'], 'dir': a['dir'], 'asesores': gente})
+    return out
+
 
 RESPALDO = ['inacop', 'ingecop', 'fedecope', 'confecoac', 'sat']
 
@@ -124,6 +187,7 @@ def creditos(request):
         'tasa_anual': TASA_ANUAL_REF,
         'monto_max': MONTO_MAX_CREDITO,
         'plazo_max': PLAZO_MAX_MESES,
+        'asesores': asesores_por_agencia(),
     })
 
 
@@ -251,27 +315,40 @@ REQ_NINOS = ['DPI del encargado', 'Recibo de luz, agua o teléfono', 'Certificad
 
 
 # (imagen en core/img/, texto de la imagen para lectores de pantalla)
-BEN_AHORRO = [
-    ('ben-premios', 'Premios al instante: al apertura o incremento recibirás un regalo al instante por tus ahorros'),
-    ('ben-seguro', 'Enfermedades terminales: adelanto del 35% del seguro de vida gratuita'),
-    ('ben-ahorros', 'Ahorros: las mejores tasas de intereses a nivel nacional'),
-    ('ben-vida', 'Seguro de vida gratis: por muerte natural y suicidio de Q10,000.00'),
-]
-BEN_ASOCIARTE = [
-    ('ben-estados', 'Accesos a estados de cuentas cuando lo requiera'),
-    ('ben-asambleas', 'Participación en asambleas'),
-    ('ben-mobiliario', 'Mobiliario: uso de toldos, escenarios, vehículos, carrileras e inflables, sujeto a disponibilidad de su agencia'),
-    ('ben-prestamos', 'Accesos a préstamos'),
-    ('ben-sorteos', 'Participación en sorteos vigentes'),
-]
+# Beneficios: se muestran como tarjetas (icono, título y descripción), sin imágenes.
+BEN = {
+    'premios':    {'icon': 'gift',     'titulo': 'Premios al instante',
+                   'desc': 'Al aperturar o incrementar tus ahorros recibes un regalo al instante.'},
+    'seguro':     {'icon': 'salud',    'titulo': 'Enfermedades terminales',
+                   'desc': 'Adelanto del 35% del seguro de vida gratuito.'},
+    'ahorros':    {'icon': 'piggy',    'titulo': 'Ahorros',
+                   'desc': 'Las mejores tasas de interés a nivel nacional.'},
+    'vida':       {'icon': 'heart',    'titulo': 'Seguro de vida gratis',
+                   'desc': 'Por muerte natural y suicidio, de Q10,000.00.'},
+    'estados':    {'icon': 'doc',      'titulo': 'Estados de cuenta',
+                   'desc': 'Acceso a tus estados de cuenta cuando lo requieras.'},
+    'asambleas':  {'icon': 'users',    'titulo': 'Participación en asambleas',
+                   'desc': 'Tu voz y tu voto en las decisiones de la cooperativa.'},
+    'mobiliario': {'icon': 'toldo',    'titulo': 'Mobiliario',
+                   'desc': 'Uso de toldos, escenarios, vehículos, carrileras e inflables, sujeto a disponibilidad de tu agencia.'},
+    'prestamos':  {'icon': 'credit',   'titulo': 'Acceso a préstamos',
+                   'desc': 'Accede a nuestras líneas de crédito para tus proyectos.'},
+    'sorteos':    {'icon': 'ticket',   'titulo': 'Participación en sorteos',
+                   'desc': 'Participa en los sorteos vigentes.'},
+}
+BEN_AHORRO = [BEN[k] for k in ('premios', 'seguro', 'ahorros', 'vida')]
+BEN_ASOCIARTE = [BEN[k] for k in ('estados', 'asambleas', 'mobiliario', 'prestamos', 'sorteos')]
+BENEFICIOS = [BEN[k] for k in ('ahorros', 'seguro', 'premios', 'vida', 'prestamos', 'estados', 'sorteos', 'asambleas', 'mobiliario')]
 
 
 def ahorro(request):
     return render(request, 'core/ahorro.html', {
         'page': 'ahorro', 'whatsapp': WHATSAPP, 'cuentas': CUENTAS_AHORRO, 'ahorros': AHORROS,
         'req_adultos': REQ_ADULTOS, 'req_ninos': REQ_NINOS, 'sim_ahorro': SIM_AHORRO,
+        'isr': ISR_INTERESES, 'atencion': atencion_por_agencia(),
         # duplicados: el carrusel infinito necesita más tarjetas de las que se ven a la vez
         'ben_ahorro': BEN_AHORRO * 2, 'ben_asociarte': BEN_ASOCIARTE * 2,
+        'asesores': asesores_por_agencia(),
     })
 
 

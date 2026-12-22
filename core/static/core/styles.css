@@ -734,3 +734,80 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 .vcard-circ{background:rgba(255,248,0,.22)}
 .ph-quetzal{right:4px;top:4px;width:70px;height:42px}
 .phone-screen{background:linear-gradient(180deg,#fff,#eef6ef)}
+.footer .ic{color:#fff}
+
+/* Beneficios como tarjetas (reemplazan las imágenes) */
+.bcard{height:100%;min-height:250px;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;padding:1.8rem 1.6rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s}
+.bcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,28,107,.12)}
+.bcard-icon{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--green-d);color:#fff}
+.swiper-slide:nth-child(even) .bcard-icon{background:var(--navy)}
+.bcard-icon svg{width:30px;height:30px}
+.bcard h3{font-size:1.15rem;font-weight:900;color:var(--navy);margin:0}
+.bcard p{font-size:.9rem;color:var(--muted);margin:0}
+.bcard::after{content:'';margin-top:auto;width:42px;height:4px;border-radius:4px;background:var(--yellow)}
+.ben-swiper .swiper-slide{height:auto}
+
+/* Barra: botón de la app */
+.nav-app{gap:.4rem;border:1.5px solid var(--line)}
+.nav-app small{font-size:.62rem;font-weight:900;padding:.1rem .4rem;border-radius:999px;background:var(--yellow);color:var(--navy)}
+
+/* VISA: promo doble (débito y crédito) */
+.vcards{position:relative;width:100%;max-width:440px;margin:auto;padding-bottom:5.5rem}
+.vcards .vcard{max-width:360px;margin:0}
+.vcards .vcard-credito{position:absolute;right:0;bottom:0;width:80%;background:linear-gradient(135deg,var(--navy) 0%,var(--green-d) 85%);animation-delay:-3.5s;box-shadow:0 30px 50px rgba(0,0,0,.45)}
+.vcard-pronto{left:6%;bottom:7%;padding:.6cqw 2cqw;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:3cqw;z-index:2}
+.vcard-credito .vcard-nom{display:none}
+.btn-app{cursor:default;opacity:.92}
+.app-soon-nota{display:block;margin-top:.6rem;font-weight:700;color:var(--yellow)}
+@media (max-width:600px){.vcards{padding-bottom:4rem}}
+.nav-links a{white-space:nowrap}
+.nav-app{padding:.55rem .9rem;white-space:nowrap}
+@media (max-width:1240px){.nav-app .nav-app-txt{display:none}.nav-links a{padding:.5rem .75rem}}
+.vcards .vcard-credito{background:linear-gradient(135deg,var(--navy) 0%,var(--navy) 55%,var(--green-d) 100%)}
+
+.nav-app-iso{height:26px;width:auto}
+@media (max-width:1240px){.nav-app .nav-app-txt{display:inline}}
+
+/* Asesores por agencia */
+.asesores{width:100%;display:grid;gap:.9rem}
+.as-panel{display:grid;gap:.6rem;animation:asIn .35s var(--ease)}
+@keyframes asIn{from{opacity:0;transform:translateY(6px)}}
+.as-dir{display:flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.82rem}
+.as-dir svg{color:var(--green-d)}
+.as-list{list-style:none;display:grid;gap:.5rem;margin:0;padding:0}
+.as-list li{display:flex;align-items:center;gap:.75rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:14px;background:#fff}
+.as-av{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:900;font-size:.85rem}
+.as-list li:nth-child(even) .as-av{background:var(--green-d)}
+.as-who{flex:1;min-width:0;line-height:1.25}
+.as-who b{display:block;font-size:.9rem;color:var(--navy)}
+.as-who small{color:var(--muted);font-size:.78rem}
+.as-btn{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--green-d);transition:.2s}
+.as-btn:hover{background:var(--green-d);color:#fff}
+.as-wa{background:#25d366;color:#fff}
+.as-wa:hover{background:#1da851}
+.as-empty{font-size:.88rem;color:var(--muted);padding:.8rem 1rem;border-radius:14px;background:var(--tint);margin:0}
+.as-mapa{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.85rem;color:var(--green-d)}
+.advisor-wide{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:start}
+@media (max-width:900px){.advisor-wide{grid-template-columns:1fr}}
+.as-av svg{width:22px;height:22px}
+.as-av{width:44px;height:44px}.as-av svg{width:26px;height:26px}
+
+/* Avatar de asesor: silueta gris tipo perfil sin foto */
+.as-av,.as-list li:nth-child(even) .as-av{background:#c9ced6;color:#fff;overflow:hidden;align-items:end;place-items:end center}
+.as-av svg{width:100%;height:100%;display:block}
+
+/* Simulador de ahorro: ISR y envío a Atención al Cliente */
+.sim-result .sim-break{grid-template-columns:1fr 1fr;row-gap:.9rem}
+.ah-neg{color:#c62828}
+.ah-send{display:grid;gap:.8rem;animation:asIn .35s var(--ease)}
+.ah-send .btn.is-off{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ah-send-nota{font-size:.78rem;color:var(--muted)}
+
+/* Simulador de crédito: enviar al asesor */
+.cr-ases{display:grid;gap:.5rem;animation:asIn .35s var(--ease)}
+.cr-env{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.cr-env:hover{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,153,0,.12)}
+.sim{align-items:start}
+
+.ah-send-btns{display:grid;grid-template-columns:1fr auto;gap:.6rem}
+.ah-send-btns .btn{justify-content:center}

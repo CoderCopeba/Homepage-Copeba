@@ -89,6 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
 // Lista desplegable tipo vidrio: reemplaza visualmente los <select> del formulario
 // (el selector nativo de Android se ve negro en modo oscuro). El <select> real sigue enviándose.
 document.addEventListener('DOMContentLoaded', () => {
+
+  // Asesores por agencia: mostrar el panel de la agencia elegida
+  document.querySelectorAll('[data-asesores]').forEach((box) => {
+    const sel = box.querySelector('select');
+    sel.addEventListener('change', () => {
+      box.querySelectorAll('.as-panel').forEach((p) => { p.hidden = p.dataset.ag !== sel.value; });
+    });
+  });
   document.querySelectorAll('.field select').forEach((sel) => {
     // El campo viene envuelto en <label>: se cambia a <div> para que los clics en la lista no vayan al select oculto
     const field = sel.closest('label.field');

@@ -75,10 +75,26 @@
         <div class="sim-cuota" id="ahSaldo">Q0.00</div>
         <div class="sim-break">
           <div><small>Total depositado</small><b id="ahDepositado">Q0.00</b></div>
-          <div><small>Intereses ganados</small><b id="ahInteres">Q0.00</b></div>
+          <div><small>Intereses ganados (brutos)</small><b id="ahInteres">Q0.00</b></div>
+          <div><small>ISR sobre intereses ({{ isr }}%)</small><b id="ahIsr" class="ah-neg">−Q0.00</b></div>
+          <div><small>Intereses netos</small><b id="ahNeto">Q0.00</b></div>
         </div>
         <p class="sim-note" id="ahNota"></p>
-        <a href="#" id="ahCta" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Quiero abrir esta cuenta</a>
+        <button type="button" id="ahCta" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Quiero abrir esta cuenta</button>
+        <div class="ah-send" id="ahSend" hidden>
+          <div class="field">
+            <span>¿En qué agencia quieres abrirla?</span>
+            <select id="ahAgencia" aria-label="Agencia">
+              <option value="">Selecciona tu agencia más cercana…</option>
+              {% for a in atencion %}<option value="{{ a.wa }}" data-tel="{{ a.tel }}">{{ a.agencia }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="ah-send-btns">
+            <a href="#" id="ahEnviar" target="_blank" rel="noopener" class="btn btn-green is-off" aria-disabled="true"><svg><use href="#i-wa"/></svg>Enviar por WhatsApp</a>
+            <a href="#" id="ahLlamar" class="btn btn-ghost is-off" aria-disabled="true"><svg><use href="#i-phone"/></svg>Llamar</a>
+          </div>
+          <small class="ah-send-nota" id="ahSendNota">Elige tu agencia para comunicarte con Atención al Cliente. Por WhatsApp, el mensaje ya lleva los datos de tu simulación.</small>
+        </div>
       </div>
     </div>
   </div>
@@ -111,8 +127,11 @@
     </div>
     <div class="swiper ben-swiper reveal" data-anim="up" data-delay="100">
       <div class="swiper-wrapper">
-        {% for img, alt in ben_ahorro %}
-        <div class="swiper-slide"><img src="{% static 'core/img/'|add:img|add:'.jpg' %}" alt="{{ alt }}" loading="lazy"></div>
+        {% for b in ben_ahorro %}
+        <div class="swiper-slide"><article class="bcard">
+          <span class="bcard-icon"><svg><use href="#i-{{ b.icon }}"/></svg></span>
+          <h3>{{ b.titulo }}</h3><p>{{ b.desc }}</p>
+        </article></div>
         {% endfor %}
       </div>
     </div>
@@ -127,8 +146,11 @@
     </div>
     <div class="swiper ben-swiper reveal" data-anim="up" data-delay="100">
       <div class="swiper-wrapper">
-        {% for img, alt in ben_asociarte %}
-        <div class="swiper-slide"><img src="{% static 'core/img/'|add:img|add:'.jpg' %}" alt="{{ alt }}" loading="lazy"></div>
+        {% for b in ben_asociarte %}
+        <div class="swiper-slide"><article class="bcard">
+          <span class="bcard-icon"><svg><use href="#i-{{ b.icon }}"/></svg></span>
+          <h3>{{ b.titulo }}</h3><p>{{ b.desc }}</p>
+        </article></div>
         {% endfor %}
       </div>
     </div>
@@ -152,6 +174,14 @@
         <ul class="checks dark">{% for r in req_ninos %}<li><svg><use href="#i-check"/></svg>{{ r }}</li>{% endfor %}</ul>
       </div>
     </div>
+    <div class="advisor advisor-wide card reveal" data-anim="up" style="margin-top:3rem">
+      <div>
+        <span class="req-icon"><svg><use href="#i-users"/></svg></span>
+        <h2>Habla con tu asesor de confianza</h2>
+        <p class="muted">Elige la agencia más cercana y contacta directamente a tu asesor para abrir tu cuenta o resolver tus dudas. <b>Será un placer atenderte.</b></p>
+      </div>
+      {% include 'core/_asesores.html' with motivo='Hola, quiero información para abrir una cuenta de ahorro.' %}
+    </div>
     <div class="cta-band reveal" data-anim="zoom" style="margin-top:3rem">
       <div><h2>¡No esperes más!</h2><p>Sé parte de nuestra comunidad y aprovecha todas las ventajas.</p></div>
       <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero abrir una cuenta de ahorro'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Abrir mi cuenta</a>
@@ -170,7 +200,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const num = el => parseInt(el.value.replace(/[^0-9]/g, ''), 10) || 0;
   const fmtIn = el => { const n = num(el); el.value = n ? n.toLocaleString('en-US') : ''; };
   const yrs = m => { const a = Math.floor(m / 12), r = m % 12; return (a ? a + (a === 1 ? ' año' : ' años') : '') + (a && r ? ' y ' : '') + (r ? r + (r === 1 ? ' mes' : ' meses') : ''); };
-  let tipo = 'corriente', plazo = 0;
+  let tipo = 'corriente', plazo = 0, sim = null;
+
+  // Envío: elegir agencia y mandar la simulación por WhatsApp a Atención al Cliente
+  const armarEnvio = () => {
+    const sel = $('ahAgencia'), btn = $('ahEnviar');
+    if (!sim || !sel) return;
+    const ag = sel.options[sel.selectedIndex];
+    const ok = !!sel.value, call = $('ahLlamar');
+    [btn, call].forEach((b) => { b.classList.toggle('is-off', !ok); b.setAttribute('aria-disabled', String(!ok)); });
+    if (!ok) { btn.href = '#'; call.href = '#'; return; }
+    call.href = 'tel:+' + sel.value;
+    $('ahSendNota').textContent = `Atención al Cliente · ${ag.text} · ${ag.dataset.tel}. Por WhatsApp, el mensaje ya lleva los datos de tu simulación.`;
+    const lineas = [
+      `Hola, quiero abrir una cuenta de ${sim.cuenta} en ${ag.text}.`,
+      '',
+      'Mi simulación en la página web:',
+      `• Monto inicial: ${q(sim.P)}`,
+      sim.A ? `• Depósito mensual: ${q(sim.A)}` : null,
+      `• Plazo: ${sim.plazo}`,
+      `• Tasa: ${sim.tasa}% anual`,
+      `• Intereses brutos: ${q(sim.interes)}`,
+      `• ISR ({{ isr }}%): -${q(sim.isr)}`,
+      `• Intereses netos: ${q(sim.neto)}`,
+      `• Saldo estimado: ${q(sim.saldo)}`,
+    ].filter((l) => l !== null);
+    btn.href = `https://wa.me/${sel.value}?text=` + encodeURIComponent(lineas.join('\n'));
+  };
 
   const setTipo = k => {
     tipo = k; const t = D[k];
@@ -205,23 +261,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // Saldo mes a mes. Corriente/Infantil: capitaliza cada 3 meses. Plazo fijo y acumulativo: interés al vencimiento.
     const rm = tasa / 100 / 12;
-    let saldo = P, interes = 0, pendiente = 0;
+    // El ISR se retiene cada vez que se acreditan los intereses (al capitalizar o al vencimiento).
+    const ISR = {{ isr }} / 100;
+    let saldo = P, interes = 0, isr = 0, pendiente = 0;
     for (let m = 1; m <= meses; m++) {
       if (m > 1) saldo += A;
       const i = saldo * rm;
-      if (t.libre) { pendiente += i; if (m % 3 === 0 || m === meses) { saldo += pendiente; interes += pendiente; pendiente = 0; } }
-      else interes += i;
+      if (t.libre) {
+        pendiente += i;
+        if (m % 3 === 0 || m === meses) { const r = pendiente * ISR; saldo += pendiente - r; interes += pendiente; isr += r; pendiente = 0; }
+      } else interes += i;
     }
-    if (!t.libre) saldo += interes;
+    if (!t.libre) { isr = interes * ISR; saldo += interes - isr; }
+    const neto = interes - isr;
     const depositado = P + A * Math.max(meses - 1, 0);
     $('ahSaldo').textContent = q(saldo);
     $('ahDepositado').textContent = q(depositado);
     $('ahInteres').textContent = q(interes);
+    $('ahIsr').textContent = '−' + q(isr);
+    $('ahNeto').textContent = q(neto);
     $('ahNota').textContent = `Cálculo referencial: ${t.nombre} al ${tasa}% anual` +
       (t.libre ? ', capitalizable trimestral.' : ', intereses al vencimiento.') +
-      ' Las tasas pueden variar; confírmalas en tu agencia.';
-    const msg = `Hola, quiero abrir una cuenta de ${t.nombre} con ${q(P)}` + (A ? ` y depósitos de ${q(A)} al mes` : '') + ` a ${yrs(meses)}.`;
-    $('ahCta').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
+      ` Se resta el ${ {{ isr }} }% de ISR sobre los intereses. Las tasas pueden variar; confírmalas en tu agencia.`;
+    sim = { cuenta: t.nombre, P, A, plazo: yrs(meses), tasa, saldo, interes, isr, neto };
+    armarEnvio();
   };
 
   document.querySelectorAll('.ah-types button').forEach(b => b.addEventListener('click', () => setTipo(b.dataset.sim)));
@@ -232,6 +295,9 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('focus', () => el.select());
   });
   $('ahMeses').addEventListener('input', calc);
+  $('ahCta').addEventListener('click', () => { $('ahSend').hidden = false; $('ahCta').hidden = true; $('ahSend').querySelector('.gsel-btn, select').focus(); });
+  $('ahAgencia').addEventListener('change', armarEnvio);
+  ['ahEnviar', 'ahLlamar'].forEach((id) => $(id).addEventListener('click', (e) => { if ($(id).classList.contains('is-off')) { e.preventDefault(); $('ahSend').querySelector('.gsel-btn')?.click(); } }));
   setTipo('corriente');
 });
 </script>

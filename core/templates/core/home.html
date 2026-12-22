@@ -114,7 +114,10 @@
     <div class="swiper ben-swiper reveal" data-anim="up" data-delay="100">
       <div class="swiper-wrapper">
         {% for b in beneficios %}
-        <div class="swiper-slide"><img src="{% static 'core/img/'|add:b|add:'.jpg' %}" alt="Beneficio" loading="lazy"></div>
+        <div class="swiper-slide"><article class="bcard">
+          <span class="bcard-icon"><svg><use href="#i-{{ b.icon }}"/></svg></span>
+          <h3>{{ b.titulo }}</h3><p>{{ b.desc }}</p>
+        </article></div>
         {% endfor %}
       </div>
       <div class="swiper-pagination ben-pag"></div>

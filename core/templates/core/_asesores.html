@@ -1,0 +1,30 @@
+{# Selector de agencia con sus asesores. Parámetro: motivo (texto para el mensaje de WhatsApp). #}
+<div class="asesores" data-asesores>
+  <div class="field">
+    <span>Elige tu agencia más cercana</span>
+    <select aria-label="Agencia">
+      <option value="">Selecciona una agencia…</option>
+      {% for a in asesores %}<option value="{{ forloop.counter }}">{{ a.agencia }}</option>{% endfor %}
+    </select>
+  </div>
+  {% for a in asesores %}
+  <div class="as-panel" data-ag="{{ forloop.counter }}" hidden>
+    <small class="as-dir"><svg><use href="#i-pin"/></svg>{{ a.dir }}</small>
+    {% if a.asesores %}
+    <ul class="as-list">
+      {% for p in a.asesores %}
+      <li>
+        <span class="as-av"><svg><use href="#i-perfil"/></svg></span>
+        <div class="as-who"><b>{{ p.nombre }}</b><small>Asesor · {{ p.tel }}</small></div>
+        <a href="tel:+{{ p.wa }}" class="as-btn" aria-label="Llamar a {{ p.nombre }}"><svg><use href="#i-phone"/></svg></a>
+        <a href="https://wa.me/{{ p.wa }}?text={{ motivo|urlencode }}" target="_blank" rel="noopener" class="as-btn as-wa" aria-label="WhatsApp a {{ p.nombre }}"><svg><use href="#i-wa"/></svg></a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="as-empty">Muy pronto publicaremos los asesores de esta agencia. Mientras tanto, escríbenos al WhatsApp <b>5181-5595</b> o llama al PBX <b>7963-1100</b>.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <a href="{% url 'agencias' %}" class="as-mapa"><svg><use href="#i-pin"/></svg>Ver todas las agencias en el mapa</a>
+</div>

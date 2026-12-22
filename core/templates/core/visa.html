@@ -8,14 +8,15 @@
   <div class="container">
     <div class="promo reveal" data-anim="up">
       <div class="promo-txt">
-        <span class="promo-tag">Muy pronto, nuevo diseño</span>
-        <h1>Tu nueva tarjeta VISA lleva <em>el sello de COPEBA</em></h1>
-        <p>Nuestra tarjeta de débito estrena un diseño propio de la cooperativa. <b>¿Ya tienes tarjeta COPEBA? Cámbiala por la nueva totalmente gratis.</b> Y si aún no tienes, solicítala aquí.</p>
+        <span class="promo-tag">Promo doble · Nuevas tarjetas</span>
+        <h1>Nuevas tarjetas con <em>el sello de COPEBA</em></h1>
+        <p>Nuestra tarjeta de débito VISA estrena diseño propio y en 2027 llega también la <b>tarjeta de crédito COPEBA</b>. <b>¿Ya tienes tarjeta COPEBA? Cámbiala por la nueva totalmente gratis.</b> Y si aún no tienes, solicítala aquí.</p>
         <a href="#solicitar" class="btn btn-yellow"><svg><use href="#i-card"/></svg>Solicitar mi tarjeta</a>
         <a href="{% url 'agencias' %}" class="promo-link">O visita tu agencia más cercana<svg><use href="#i-arrow"/></svg></a>
       </div>
       <div class="promo-stage">
-        <div class="vcard" role="img" aria-label="Diseño ilustrativo de la nueva tarjeta de débito VISA de COPEBA">
+        <div class="vcards">
+          <div class="vcard" role="img" aria-label="Diseño ilustrativo de la nueva tarjeta de débito VISA de COPEBA">
           <img src="{% static 'core/img/logo.png' %}" alt="" class="vcard-logo">
           <span class="vcard-tipo">Débito</span>
           <span class="vcard-circ"></span>
@@ -38,6 +39,30 @@
             <rect width="100%" height="44" fill="url(#tejido)"/>
           </svg>
         </div>
+          <div class="vcard vcard-credito" role="img" aria-label="Diseño ilustrativo de la tarjeta de crédito VISA de COPEBA">
+          <img src="{% static 'core/img/logo.png' %}" alt="" class="vcard-logo">
+          <span class="vcard-tipo">Crédito</span><span class="vcard-pronto">Llega en 2027</span>
+          <span class="vcard-circ"></span>
+          <svg class="vcard-quetzal" aria-hidden="true"><use href="#i-quetzal"/></svg>
+          <span class="vcard-chip"></span>
+          <span class="vcard-num">•••• •••• •••• ••••</span>
+          <span class="vcard-nom">Asociado COPEBA</span>
+          <span class="vcard-visa">VISA</span>
+          <svg class="vcard-tejido" aria-hidden="true">
+            <defs>
+              <pattern id="tejido2" width="36" height="44" patternUnits="userSpaceOnUse">
+                <rect width="36" height="44" fill="#007a00"/>
+                <path d="M0 0h36v5H0zM0 39h36v5H0z" fill="#001c6b"/>
+                <path d="M0 7h36v2H0zM0 35h36v2H0z" fill="#fff800"/>
+                <path d="M18 11 29 22 18 33 7 22z" fill="#fff800"/>
+                <path d="M18 16 24 22 18 28 12 22z" fill="#001c6b"/>
+                <path d="M0 16 6 22 0 28zM36 16 30 22 36 28z" fill="#fff"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="44" fill="url(#tejido2)"/>
+          </svg>
+        </div>
+        </div>
         <small>Diseño ilustrativo. El diseño final puede variar.</small>
       </div>
     </div>
@@ -57,7 +82,7 @@
         </div>
         <div class="gar card">
           <span class="gar-icon"><svg><use href="#i-join"/></svg></span>
-          <div><strong>¿Aún no tienes? Solicítala</strong><span>Si eres asociado y quieres tu primera tarjeta, llena el formulario y te avisamos cuando esté lista.</span></div>
+          <div><strong>¿Aún no tienes? Solicítala</strong><span>Si eres asociado y deseas tu primera tarjeta, completa el formulario. Nos pondremos en contacto contigo para informarte cuando esté disponible.</span></div>
         </div>
       </div>
       <p class="muted tj-nota">Al recogerla en tu agencia presenta tu DPI vigente. Si es un cambio, lleva también tu tarjeta actual.</p>
@@ -133,16 +158,18 @@
       <div class="app-soon-txt">
         <span class="promo-tag">Banca en línea · Próximamente</span>
         <h2>Descarga la app COPEBA</h2>
-        <p>Con el <b>año nuevo 2027 se vienen cosas nuevas</b>: nuestra propia app, la nueva tarjeta VISA y mucho más para que manejes tus ahorros y créditos desde tu teléfono.</p>
+        <p>Con el <b>año nuevo 2027 se vienen cosas nuevas</b>: nuestra propia app, las nuevas tarjetas de débito y crédito, y mucho más para que manejes tus ahorros y créditos desde tu teléfono.</p>
         <ul class="app-soon-list">
           <li><svg><use href="#i-check"/></svg>App COPEBA</li>
-          <li><svg><use href="#i-check"/></svg>Nueva tarjeta VISA</li>
+          <li><svg><use href="#i-check"/></svg>Nueva tarjeta de débito</li>
+          <li><svg><use href="#i-check"/></svg>Tarjeta de crédito</li>
           <li><svg><use href="#i-check"/></svg>Y mucho más</li>
         </ul>
         {% if app_url %}
         <a href="{{ app_url }}" target="_blank" rel="noopener" class="btn btn-yellow">Descargar la app COPEBA</a>
         {% else %}
-        <span class="btn btn-soon" aria-disabled="true">Disponible en 2027</span>
+        <span class="btn btn-yellow btn-app" aria-disabled="true"><svg><use href="#i-phoneapp"/></svg>Descargar la app COPEBA</span>
+        <small class="app-soon-nota">Disponible a partir de 2027</small>
         {% endif %}
       </div>
       <div class="app-soon-phone" aria-hidden="true">

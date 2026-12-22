@@ -86,7 +86,37 @@
           <div><small>Total a pagar</small><b id="total">Q0.00</b></div>
         </div>
         <p class="sim-note">Cálculo referencial con tasa del {{ tasa_anual }}% anual sobre saldo. Monto máximo Q1,000,000.00 y plazo hasta {{ plazo_max }} meses. Sujeto a evaluación crediticia. <b>Con un récord crediticio favorable tu tasa puede mejorar.</b></p>
-        <a href="#" id="simCta" target="_blank" rel="noopener" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Solicitar este crédito</a>
+        <button type="button" id="simCta" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>Solicitar este crédito</button>
+        <div class="ah-send" id="crSend" hidden>
+          <div class="field">
+            <span>Elige tu agencia más cercana</span>
+            <select id="crAgencia" aria-label="Agencia">
+              <option value="">Selecciona una agencia…</option>
+              {% for a in asesores %}<option value="{{ forloop.counter }}">{{ a.agencia }}</option>{% endfor %}
+            </select>
+          </div>
+          {% for a in asesores %}
+          <div class="cr-ases" data-ag="{{ forloop.counter }}" hidden>
+            <small class="ah-send-nota">Elige a tu asesor de confianza:</small>
+            {% for p in a.asesores %}
+            <div class="cr-env">
+              <span class="as-av"><svg><use href="#i-perfil"/></svg></span>
+              <span class="as-who"><b>{{ p.nombre }}</b><small>{{ p.tel }}</small></span>
+              <a href="tel:+{{ p.wa }}" class="as-btn" aria-label="Llamar a {{ p.nombre }}"><svg><use href="#i-phone"/></svg></a>
+              <a href="#" target="_blank" rel="noopener" class="as-btn as-wa cr-wa" data-wa="{{ p.wa }}" data-ag="{{ a.agencia }}" aria-label="WhatsApp a {{ p.nombre }}"><svg><use href="#i-wa"/></svg></a>
+            </div>
+            {% empty %}
+            <div class="cr-env">
+              <span class="as-av"><svg><use href="#i-perfil"/></svg></span>
+              <span class="as-who"><b>Atención al Cliente</b><small>5181-5595</small></span>
+              <a href="tel:+{{ whatsapp }}" class="as-btn" aria-label="Llamar a Atención al Cliente"><svg><use href="#i-phone"/></svg></a>
+              <a href="#" target="_blank" rel="noopener" class="as-btn as-wa cr-wa" data-wa="{{ whatsapp }}" data-ag="{{ a.agencia }}" aria-label="WhatsApp a Atención al Cliente"><svg><use href="#i-wa"/></svg></a>
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <small class="ah-send-nota">Llámale o escríbele por WhatsApp: el mensaje ya lleva los datos de tu simulación.</small>
+        </div>
       </div>
     </div>
   </div>
@@ -134,24 +164,12 @@
     <div class="advisor card reveal" data-anim="left">
       <span class="req-icon"><svg><use href="#i-users"/></svg></span>
       <h2>¿Quieres conversar las condiciones?</h2>
-      <p class="muted">Montos de hasta Q1,000,000.00 y plazos de hasta {{ plazo_max }} meses. Si deseas negociar tasa, plazo o garantía, elige la agencia más cercana y habla con uno de nuestros asesores.</p>
-      <a href="{% url 'agencias' %}" class="btn btn-green"><svg><use href="#i-pin"/></svg>Buscar mi agencia más cercana</a>
+      <p class="muted">Montos de hasta Q1,000,000.00 y plazos de hasta {{ plazo_max }} meses. Si deseas negociar tasa, plazo o garantía, elige la agencia más cercana y habla con tu asesor de confianza. <b>Será un placer atenderte.</b></p>
+      {% include 'core/_asesores.html' with motivo='Hola, quiero conversar las condiciones de un crédito.' %}
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="section">
-  <div class="container">
-    <div class="cta-band reveal" data-anim="zoom">
-      <div>
-        <h2>Te atendemos de forma personalizada</h2>
-        <p>Escríbenos por WhatsApp al 5181-5595 o llama al PBX 7963-1100.</p>
-      </div>
-      <a href="https://wa.me/{{ whatsapp }}?text={{ 'Hola, quiero consultar un crédito'|urlencode }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-wa"/></svg>Consultar crédito</a>
-    </div>
-  </div>
-</section>
 {% endblock %}
 
 {% block scripts %}
@@ -172,7 +190,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = id => document.getElementById(id);
   const q = n => 'Q' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const tasa = parseFloat(document.querySelector('.sim-result').dataset.tasa) / 100 / 12;
-  let shown = 0;
+  let shown = 0, sim = null;
+  const enAnios = m => { const a = Math.floor(m / 12), r = m % 12; return m + ' meses' + (a ? ' (' + (a ? a + (a === 1 ? ' año' : ' años') : '') + (r ? ' y ' + r + (r === 1 ? ' mes' : ' meses') : '') + ')' : ''); };
+  // Envío al asesor: el mensaje lleva la línea de crédito y la simulación
+  const armarEnvio = () => {
+    if (!sim) return;
+    document.querySelectorAll('.cr-wa').forEach((a) => {
+      const nombre = a.closest('.cr-env').querySelector('b').textContent;
+      const lineas = [
+        `Hola ${nombre === 'Atención al Cliente' ? '' : nombre.split(' ')[0] + ', '}me interesa el ${sim.linea} en ${a.dataset.ag}.`,
+        '',
+        'Mi simulación en la página web:',
+        `• Línea: ${sim.linea}`,
+        `• Monto solicitado: ${q(sim.P)}`,
+        `• Plazo: ${enAnios(sim.n)}`,
+        `• Cuota mensual estimada: ${q(sim.cuota)}`,
+        `• Total de intereses: ${q(sim.intereses)}`,
+        `• Total a pagar: ${q(sim.total)}`,
+        '',
+        '¿Podemos negociar las condiciones? También me gustaría conocer los requisitos y el siguiente paso.',
+      ];
+      a.href = `https://wa.me/${a.dataset.wa}?text=` + encodeURIComponent(lineas.join('\n'));
+    });
+  };
   const paint = el => {
     const pct = (el.value - el.min) / (el.max - el.min) * 100;
     el.style.setProperty('--p', pct + '%');
@@ -187,8 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const from = shown, t0 = performance.now();
     const step = t => { const p = Math.min((t - t0) / 400, 1); shown = from + (cuota - from) * p; $('cuota').textContent = q(shown); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
-    const msg = `Hola, quiero solicitar un ${$('simLinea').textContent.toLowerCase()} de ${q(P)} a ${n} meses.`;
-    $('simCta').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
+    sim = { linea: $('simLinea').textContent, P, n, cuota, intereses: cuota * n - P, total: cuota * n };
+    armarEnvio();
   };
   // Monto: barra o campo de texto, siempre entre MIN y MAX
   const MIN = 1000, MAX = {{ monto_max }};
@@ -242,6 +282,10 @@ document.addEventListener('DOMContentLoaded', () => {
   pTxt.addEventListener('focus', () => pTxt.select());
   plazoHint(+$('plazo').value);
   document.querySelectorAll('[data-linea]').forEach(b => b.addEventListener('click', () => { $('simLinea').textContent = b.dataset.linea; calc(); }));
+  $('simCta').addEventListener('click', () => { $('crSend').hidden = false; $('simCta').hidden = true; $('crSend').querySelector('.gsel-btn')?.focus(); });
+  $('crAgencia').addEventListener('change', () => {
+    document.querySelectorAll('.cr-ases').forEach((d) => { d.hidden = d.dataset.ag !== $('crAgencia').value; });
+  });
   calc();
 });
 </script>
