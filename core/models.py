@@ -6,8 +6,8 @@ class Preafiliacion(models.Model):
 
     nombre = models.CharField('Nombre completo', max_length=150)
     dpi = models.CharField('Número de DPI', max_length=13)
-    telefono = models.CharField('Teléfono / WhatsApp', max_length=8)
-    agencia = models.CharField('Agencia de preferencia', max_length=80)
+    telefono = models.CharField('Teléfono / WhatsApp', max_length=8, blank=True)
+    agencia = models.CharField('Agencia de preferencia', max_length=80, blank=True)
     estado = models.CharField(max_length=12, choices=ESTADOS, default='nueva')
     notas = models.TextField(blank=True)
     creada = models.DateTimeField('Fecha de solicitud', auto_now_add=True)
@@ -28,8 +28,8 @@ class SolicitudTarjeta(models.Model):
 
     nombre = models.CharField('Nombre completo', max_length=150)
     dpi = models.CharField('Número de DPI', max_length=13)
-    telefono = models.CharField('Teléfono / WhatsApp', max_length=8)
-    agencia = models.CharField('Agencia donde recogerá', max_length=80)
+    telefono = models.CharField('Teléfono / WhatsApp', max_length=8, blank=True)
+    agencia = models.CharField('Agencia donde recogerá', max_length=80, blank=True)
     tipo = models.CharField('Tipo de solicitud', max_length=10, choices=TIPOS, default='cambio')
     estado = models.CharField(max_length=12, choices=ESTADOS, default='nueva')
     notas = models.TextField(blank=True)

@@ -205,7 +205,8 @@ def visa(request):
         t = form.save()
         que = 'el cambio de tu tarjeta' if t.tipo == 'cambio' else 'tu nueva tarjeta'
         messages.success(request, f'¡Gracias, {t.nombre.split()[0]}! Recibimos tu solicitud para {que}. '
-                                  f'Te avisaremos al {t.telefono[:4]}-{t.telefono[4:]} cuando puedas recogerla en {t.agencia}.')
+                                  + (f'Te avisaremos al {t.telefono[:4]}-{t.telefono[4:]} cuando puedas recogerla' if t.telefono else 'Te avisaremos cuando puedas recogerla')
+                                  + (f' en {t.agencia}.' if t.agencia else '; la agencia la coordinamos contigo.'))
         return redirect('/visa/#solicitar')
     return render(request, 'core/visa.html', {
         'page': 'visa', 'whatsapp': WHATSAPP, 'form': form,
@@ -382,7 +383,7 @@ def asociate(request):
     form = PreafiliacionForm(request.POST or None, agencias=nombres)
     if request.method == 'POST' and form.is_valid():
         p = form.save()
-        messages.success(request, f'¡Gracias, {p.nombre.split()[0]}! Recibimos tu solicitud. Te contactaremos al {p.telefono[:4]}-{p.telefono[4:]} para agendar tu cita en {p.agencia}.')
+        messages.success(request, f'¡Gracias, {p.nombre.split()[0]}! Recibimos tu solicitud. ' + (f'Te contactaremos al {p.telefono[:4]}-{p.telefono[4:]} para agendar tu cita' if p.telefono else 'Te contactaremos para agendar tu cita') + (f' en {p.agencia}.' if p.agencia else '.'))
         return redirect('asociate')
     return render(request, 'core/asociate.html', {
         'page': 'asociate', 'whatsapp': WHATSAPP, 'form': form, 'requisitos': REQUISITOS,
