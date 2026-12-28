@@ -793,6 +793,17 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 /* Abrir cuenta: elegir agencia */
 .abrir{display:inline-grid;gap:.7rem;min-width:min(100%,340px)}
 .abrir-panel{display:grid;gap:.7rem;animation:asIn .35s var(--ease)}
-.abrir-ir.is-off{opacity:.45;cursor:not-allowed;box-shadow:none}
+.abrir-ir.is-off{display:none}
+.abrir .field{margin:0;text-align:left}
 .cta-band .abrir .field>span{color:#fff}
 .qs-img img[src*="qs-edificio-real"]{object-position:50% 15%;max-height:560px}
+.ag-meta a{color:inherit;font-weight:700;display:inline-flex;align-items:center;gap:.3rem}.ag-meta a:hover{color:var(--green)}
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.2rem;width:100%}
+.srv{background:#fff;border-radius:20px;padding:1.3rem 1rem;display:grid;justify-items:center;gap:.7rem;text-align:center;color:var(--blue,#001c6b);box-shadow:0 10px 25px rgba(0,0,0,.12);transition:transform .3s}
+.srv:hover{transform:translateY(-5px) rotate(-1deg)}
+.srv-ic{width:96px;height:96px;border-radius:24px;background:#eef8ee;display:grid;place-items:center}
+.srv-ic svg{width:72px;height:72px}
+.srv:hover .srv-ic svg{transform:scale(1.08)}.srv-ic svg{transition:transform .3s}
+.cta-band:has(.srv-grid){flex-direction:column;align-items:stretch}
+@media (max-width:760px){.srv-grid{grid-template-columns:repeat(2,1fr)}}
+.sim-linea{max-width:340px}

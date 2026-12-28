@@ -56,7 +56,12 @@
       <div class="sim-form">
         <span class="eyebrow">Calculadora interactiva</span>
         <h2>Simula tu cuota mensual</h2>
-        <p class="muted sim-linea">Línea: <b id="simLinea">{{ lineas.0.tag }}</b></p>
+        <div class="field sim-linea">
+          <span>Línea de crédito</span>
+          <select id="simLinea" aria-label="Línea de crédito">
+            {% for l in lineas %}<option>{{ l.tag }}</option>{% endfor %}
+          </select>
+        </div>
         <label class="range">
           <span><b>Monto solicitado</b>
             <span class="monto-input"><i>Q</i><input type="text" id="montoTxt" inputmode="numeric" autocomplete="off" aria-label="Escribe el monto" value="25,000"></span>
@@ -227,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const from = shown, t0 = performance.now();
     const step = t => { const p = Math.min((t - t0) / 400, 1); shown = from + (cuota - from) * p; $('cuota').textContent = q(shown); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
-    sim = { linea: $('simLinea').textContent, P, n, cuota, intereses: cuota * n - P, total: cuota * n };
+    sim = { linea: $('simLinea').value, P, n, cuota, intereses: cuota * n - P, total: cuota * n };
     armarEnvio();
   };
   // Monto: barra o campo de texto, siempre entre MIN y MAX
@@ -281,7 +286,8 @@ document.addEventListener('DOMContentLoaded', () => {
   pTxt.addEventListener('blur', () => { const m = +$('plazo').value; showPlazo(m); plazoHint(m); });
   pTxt.addEventListener('focus', () => pTxt.select());
   plazoHint(+$('plazo').value);
-  document.querySelectorAll('[data-linea]').forEach(b => b.addEventListener('click', () => { $('simLinea').textContent = b.dataset.linea; calc(); }));
+  document.querySelectorAll('[data-linea]').forEach(b => b.addEventListener('click', () => { $('simLinea').value = b.dataset.linea; $('simLinea').dispatchEvent(new Event('change')); }));
+  $('simLinea').addEventListener('change', calc);
   $('simCta').addEventListener('click', () => { $('crSend').hidden = false; $('simCta').hidden = true; $('crSend').querySelector('.gsel-btn')?.focus(); });
   $('crAgencia').addEventListener('change', () => {
     document.querySelectorAll('.cr-ases').forEach((d) => { d.hidden = d.dataset.ag !== $('crAgencia').value; });

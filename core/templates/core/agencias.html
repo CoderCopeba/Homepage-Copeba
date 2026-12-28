@@ -23,7 +23,7 @@
           <span class="eyebrow">Agencia {{ a.n }}{% if a.nota %} · {{ a.nota }}{% endif %}</span>
           <h3>{{ a.nombre }}</h3>
           <p><svg class="ic"><use href="#i-pin"/></svg>{{ a.dir }}</p>
-          <p class="ag-meta"><svg class="ic"><use href="#i-clock"/></svg>8:00 AM a 5:00 PM · <svg class="ic"><use href="#i-phone"/></svg>7963-1100</p>
+          <p class="ag-meta"><svg class="ic"><use href="#i-clock"/></svg>8:00 AM a 5:00 PM · <span><svg class="ic"><use href="#i-phone"/></svg>PBX 7963-1100</span> · <a href="https://wa.me/{{ a.wa }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>{{ a.tel }}</a></p>
           <div class="ag-go">
             <a href="{{ a.gmaps }}" target="_blank" rel="noopener" class="go-btn"><svg><use href="#i-pin"/></svg>Google Maps</a>
             <a href="{{ a.amaps }}" target="_blank" rel="noopener" class="go-btn go-apple"><svg><use href="#i-pin"/></svg>Apple Maps</a>
@@ -50,7 +50,13 @@
 
 <section class="section section-tint">
   <div class="container cta-band reveal" data-anim="zoom">
-    <div><h2>Otros servicios en nuestras agencias</h2><p>Pago de energía eléctrica, teléfonos, ventas por catálogo y cancha sintética.</p></div>
+    <div><h2>Otros servicios en nuestras agencias</h2><p>Además de ahorro y crédito, en nuestras agencias puedes:</p></div>
+    <div class="srv-grid">
+      <div class="srv"><span class="srv-ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="17" fill="#fff3b0"/><path d="M32 8a17 17 0 0 0-10 30.8c1.6 1.2 2.5 3 2.5 5V46h15v-2.2c0-2 1-3.8 2.5-5A17 17 0 0 0 32 8z" fill="#ffd400"/><path d="M34 15 25 30h7l-3 12 10-16h-7z" fill="#ff7a00"/><rect x="24.5" y="47" width="15" height="4" rx="2" fill="#7a8699"/><rect x="26" y="52.5" width="12" height="4" rx="2" fill="#5b6576"/><path d="M8 20l5 2M6 30h5M56 20l-5 2M58 30h-5M14 9l4 4M50 9l-4 4" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/></svg></span><b>Pago de energía eléctrica</b></div>
+      <div class="srv"><span class="srv-ic"><svg viewBox="0 0 64 64"><rect x="18" y="6" width="26" height="52" rx="6" fill="#001c6b"/><rect x="21" y="12" width="20" height="38" rx="2" fill="#e8f5e8"/><rect x="27" y="8.5" width="8" height="2" rx="1" fill="#33467f"/><circle cx="31" cy="54" r="2" fill="#33467f"/><rect x="24" y="16" width="14" height="9" rx="2" fill="#009900"/><path d="M27 20.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="24" y="28" width="6" height="6" rx="1.5" fill="#fff800"/><rect x="32" y="28" width="6" height="6" rx="1.5" fill="#009900" opacity=".5"/><rect x="24" y="36" width="14" height="3" rx="1.5" fill="#b7c3d9"/><rect x="24" y="42" width="9" height="3" rx="1.5" fill="#b7c3d9"/><path d="M48 14a10 10 0 0 1 0 14M52 10a16 16 0 0 1 0 22" stroke="#009900" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><b>Pago de teléfonos</b></div>
+      <div class="srv"><span class="srv-ic"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="26" height="34" rx="3" fill="#ffe0f0" transform="rotate(-10 19 29)"/><rect x="9" y="17" width="20" height="10" rx="2" fill="#ff4fa3" transform="rotate(-10 19 22)"/><path d="M22 24h32l-3 32H25z" fill="#a23cff"/><path d="M22 24h32l-1 8H23z" fill="#8a2be2"/><path d="M30 28v-6a8 8 0 0 1 16 0v6" stroke="#5a189a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="29" r="2" fill="#fff"/><circle cx="46" cy="29" r="2" fill="#fff"/><path d="M38 38l2 4 4.5.6-3.3 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.3-3.1 4.5-.6z" fill="#fff800"/></svg></span><b>Ventas por catálogo</b></div>
+      <div class="srv"><span class="srv-ic"><svg viewBox="0 0 64 64"><path d="M2 26c8 0 10-6 18-5-4 3-2 5 2 5-5 3-3 5 1 6-6 1-4 4 0 6-8 2-14 0-21-12z" fill="#ff5a00"/><path d="M8 28c6 0 8-4 13-3-2 2-1 3 2 4-3 2-2 3 0 4-5 1-9 0-15-5z" fill="#ffd400"/><defs><clipPath id="bc"><circle cx="40" cy="30" r="17"/></clipPath></defs><circle cx="40" cy="30" r="17" fill="#fff"/><g clip-path="url(#bc)" fill="#1d2433"><path d="M40 23.5l6.2 4.5-2.4 7.3h-7.6L33.8 28z"/><path d="M40 11l4 3-1 4h-6l-1-4z"/><path d="M57 25l-1 6-4 1-2-5 3-4z"/><path d="M51 45l-5 2-3-3 2-5 5 1z"/><path d="M29 45l5 2 3-3-2-5-5 1z"/><path d="M23 25l1 6 4 1 2-5-3-4z"/></g><g stroke="#1d2433" stroke-width="1.6"><path d="M40 18v5.5M46.2 28l5.3-1.5M43.8 35.3l2.7 4.2M36.2 35.3l-2.7 4.2M33.8 28l-5.3-1.5"/></g><circle cx="40" cy="30" r="17" fill="none" stroke="#1d2433" stroke-width="2.2"/><ellipse cx="40" cy="54" rx="16" ry="3" fill="#000" opacity=".15"/><rect x="6" y="57" width="52" height="4" rx="2" fill="#009900"/></svg></span><b>Cancha sintética</b></div>
+    </div>
   </div>
 </section>
 {% endblock %}

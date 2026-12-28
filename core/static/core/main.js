@@ -162,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const open = () => { wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); active = sel.selectedIndex; render(); items[active]?.scrollIntoView({ block: 'nearest' }); };
     const close = () => { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
 
+    sel.addEventListener('change', render); // también si el valor cambia desde código
     btn.addEventListener('click', () => (wrap.classList.contains('open') ? close() : open()));
     btn.addEventListener('keydown', (e) => {
       const isOpen = wrap.classList.contains('open');

@@ -57,7 +57,7 @@
       <a href="{% url 'creditos' %}" class="{% if page == 'creditos' %}active{% endif %}">Créditos</a>
       <a href="{% url 'ahorro' %}" class="{% if page == 'ahorro' %}active{% endif %}">Ahorro</a>
       <a href="{% url 'agencias' %}" class="{% if page == 'agencias' %}active{% endif %}">Agencias</a>
-      <a href="{% url 'visa' %}" class="{% if page == 'visa' %}active{% endif %}">Tarjeta de Débito VISA</a>
+      <a href="{% url 'visa' %}" class="{% if page == 'visa' %}active{% endif %}">Tarjetas VISA</a>
       <a href="{% url 'nosotros' %}" class="{% if page == 'nosotros' %}active{% endif %}">¿Quiénes somos?</a>
     </nav>
     <a href="{% url 'visa' %}#app" class="btn btn-ghost nav-cta nav-app" title="La app COPEBA llega en 2027"><img src="{% static 'core/img/isotipo.png' %}" alt="" class="nav-app-iso"><span class="nav-app-txt">App</span><small>2027</small></a>
@@ -104,7 +104,7 @@
     <div>
       <h4>Secciones</h4>
       <a href="{% url 'creditos' %}">Créditos</a><a href="{% url 'ahorro' %}">Ahorro</a><a href="{% url 'agencias' %}">Agencias</a>
-      <a href="{% url 'visa' %}">Tarjeta de Débito VISA</a><a href="{% url 'nosotros' %}">¿Quiénes somos?</a>
+      <a href="{% url 'visa' %}">Tarjetas VISA</a><a href="{% url 'nosotros' %}">¿Quiénes somos?</a>
     </div>
   </div>
   <div class="container footer-bottom">© {% now "Y" %} COPEBA, R.L. Todos los derechos reservados.</div>

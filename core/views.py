@@ -5,7 +5,9 @@ WHATSAPP = '50251815595'
 HERO_SLIDES = [
     {'img': 'core/img/foto-cajas.jpg', 'tag': 'Si ahorras hoy, tendrás para mañana', 'title': 'Atención humana para toda tu familia'},
     {'img': 'core/img/hero-equipo.jpg', 'tag': 'Desde 1990', 'title': 'Una cooperativa construida por su comunidad'},
-    {'img': 'core/img/edificio.webp', 'tag': 'Edificio corporativo', 'title': 'Creciendo contigo en Barraneché'},
+    {'img': 'core/img/hero-edificio.jpg', 'tag': 'Edificio corporativo', 'title': 'Creciendo contigo en Barraneché'},
+    {'img': 'core/img/qs-edificio-real.jpg', 'tag': 'Nuevo edificio corporativo', 'title': 'Más espacio para atenderte mejor'},
+    {'img': 'core/img/qs-equipo-1994.jpg', 'tag': 'Nuestro equipo', 'title': 'Colaboradores comprometidos contigo'},
     {'img': 'core/img/hero-asociada.webp', 'tag': 'Asóciate', 'title': 'Sé parte de los dueños, con voz y voto'},
 ]
 
@@ -34,14 +36,14 @@ REQUISITOS = [
 
 # 'n' es el código oficial de la agencia (el código 2 ya no se usa).
 AGENCIAS = [
-    {'n': 1, 'nombre': 'Agencia Central', 'dir': 'Calle Principal, Aldea Barraneché, Totonicapán', 'img': 'ag-central', 'nota': 'Edificio administrativo'},
-    {'n': 3, 'nombre': 'Agencia La Esperanza', 'dir': 'Aldea La Esperanza, Totonicapán', 'img': 'ag-esperanza'},
-    {'n': 4, 'nombre': 'Agencia Chimente', 'dir': 'Aldea Chimente, Totonicapán', 'img': 'ag-chimente'},
-    {'n': 5, 'nombre': 'Agencia Totonicapán', 'dir': 'Municipio de Totonicapán, a un costado de la terminal de buses', 'img': 'ag-totonicapan'},
-    {'n': 6, 'nombre': 'Agencia San Rafael Pie de la Cuesta', 'dir': 'Calle Concepción, San Rafael Pie de la Cuesta, San Marcos', 'img': 'ag-sanrafael'},
-    {'n': 7, 'nombre': 'Agencia La Concordia', 'dir': 'Aldea La Concordia, Totonicapán', 'img': 'ag-concordia'},
-    {'n': 8, 'nombre': 'Agencia San Pedro Soloma', 'dir': 'San Pedro Soloma, Huehuetenango', 'img': None},
-    {'n': 9, 'nombre': 'Agencia San Juan Ixcoy', 'dir': 'San Juan Ixcoy, Huehuetenango', 'img': None},
+    {'n': 1, 'nombre': 'Agencia Central', 'dir': 'Calle Principal, Aldea Barraneché, Totonicapán, frente al antiguo edificio de COPEBA', 'img': 'ag-central2', 'nota': 'Edificio administrativo'},
+    {'n': 3, 'nombre': 'Agencia La Esperanza', 'dir': 'Aldea La Esperanza, Totonicapán', 'img': 'ag-esperanza2'},
+    {'n': 4, 'nombre': 'Agencia Chimente', 'dir': 'Calle Principal, Aldea Chimente, Totonicapán', 'img': 'ag-chimente2'},
+    {'n': 5, 'nombre': 'Agencia Totonicapán', 'dir': 'Municipio de Totonicapán, a un costado de la terminal de buses', 'img': 'ag-totonicapan2'},
+    {'n': 6, 'nombre': 'Agencia San Rafael Pie de la Cuesta', 'dir': 'Calle principal del cantón Concepción, San Rafael Pie de la Cuesta, San Marcos', 'img': 'ag-sanrafael2'},
+    {'n': 7, 'nombre': 'Agencia La Concordia', 'dir': 'Aldea La Concordia, Totonicapán', 'img': 'ag-concordia2'},
+    {'n': 8, 'nombre': 'Agencia San Pedro Soloma', 'dir': 'San Pedro Soloma, Huehuetenango', 'img': 'ag-soloma'},
+    {'n': 9, 'nombre': 'Agencia San Juan Ixcoy', 'dir': 'San Juan Ixcoy, Huehuetenango', 'img': 'ag-ixcoy'},
 ]
 
 # Asesores por agencia (teléfono a 8 dígitos). Las agencias sin asesores muestran los
@@ -224,12 +226,13 @@ HISTORIA = [
         'El 25 de abril de 1991 se inscribió en el Registro del Instituto Nacional de Cooperativas (INACOP), en la Ciudad Capital, bajo el número 175, libro 1, folio 175 de Inscripción de Cooperativas de Consumo.',
         "El 6 de octubre de 1993 se compró un predio de terreno de una cuerda, con aportación adicional y préstamo de los asociados, donde se construyó la nueva sede central de la Cooperativa Integral de Ahorro y Crédito \"Junelik K'aslik Tinimit Barraneché\", R.L. (Pueblo siempre vivo), COPEBA, R.L.",
     ]},
-    {'eyebrow': '1994 – 1995', 'titulo': 'Construcción de la cooperativa', 'img': 'core/img/qs-construccion.jpg',
+    {'eyebrow': '1994 – 1995', 'titulo': 'Construcción de la cooperativa', 'img': 'core/img/qs-equipo-1994.jpg',
      'alt': 'Equipo de COPEBA frente a la sede', 'parrafos': [
         'El 28 de noviembre de 1994 se inició la construcción del primer local de la cooperativa, con la colaboración de la directiva, asociados activos y algunos vecinos voluntarios de la comunidad, con material de adobe y techo de lámina. Se inauguró el 28 de febrero de 1995.',
         'El 1 de junio de 1995 se trasladaron las ventas al nuevo local de la cooperativa.',
     ]},
-    {'eyebrow': '1997 – 1998', 'titulo': 'Volver a empezar', 'anio': '1997', 'parrafos': [
+    {'eyebrow': '1997 – 1998', 'titulo': 'Volver a empezar', 'img': 'core/img/qs-1997.jpg',
+     'alt': 'Ceremonia de inicio de la construcción de COPEBA, R.L.', 'parrafos': [
         'El 29 de junio de 1997 un incendio consumió totalmente los bienes de la cooperativa; solo quedaron los inmuebles.',
         'Pocos días después, el 3 de julio, las ventas se reiniciaron con una sola caja de gaseosas, galletas y tortrix, gracias al esfuerzo de directivos, socios y vecinos. El 18 de enero de 1998, con mano de obra voluntaria, el local volvió a levantarse.',
     ]},
@@ -319,17 +322,17 @@ BEN = {
     'ahorros':    {'icon': 'piggy',    'titulo': 'Ahorros',
                    'desc': 'Las mejores tasas de interés a nivel nacional.'},
     'vida':       {'icon': 'heart',    'titulo': 'Seguro de vida gratis',
-                   'desc': 'Por muerte natural y suicidio, de Q10,000.00.'},
+                   'desc': 'Por muerte natural, de Q10,000.00.'},
     'estados':    {'icon': 'doc',      'titulo': 'Estados de cuenta',
-                   'desc': 'Acceso a tus estados de cuenta cuando lo requieras.'},
+                   'desc': 'Consulta de estados de cuenta en el momento que se necesite.'},
     'asambleas':  {'icon': 'users',    'titulo': 'Participación en asambleas',
-                   'desc': 'Tu voz y tu voto en las decisiones de la cooperativa.'},
+                   'desc': 'Voz y voto de cada asociado en las decisiones de la cooperativa.'},
     'mobiliario': {'icon': 'toldo',    'titulo': 'Mobiliario',
-                   'desc': 'Uso de toldos, escenarios, vehículos, carrileras e inflables, sujeto a disponibilidad de tu agencia.'},
+                   'desc': 'Uso de toldos, escenarios, vehículos, carrileras e inflables, sujeto a disponibilidad de la agencia.'},
     'prestamos':  {'icon': 'credit',   'titulo': 'Acceso a préstamos',
-                   'desc': 'Accede a nuestras líneas de crédito para tus proyectos.'},
+                   'desc': 'Acceso a las líneas de crédito para hacer realidad cada proyecto.'},
     'sorteos':    {'icon': 'ticket',   'titulo': 'Participación en sorteos',
-                   'desc': 'Participa en los sorteos vigentes.'},
+                   'desc': 'Participación en todos los sorteos vigentes.'},
 }
 BEN_AHORRO = [BEN[k] for k in ('premios', 'seguro', 'ahorros', 'vida')]
 BEN_ASOCIARTE = [BEN[k] for k in ('estados', 'asambleas', 'mobiliario', 'prestamos', 'sorteos')]
@@ -349,7 +352,16 @@ def ahorro(request):
 
 # ---------- Agencias ----------
 # Si se agregan coordenadas exactas ('coords': 'lat,lng'), los mapas las usan en lugar de la búsqueda por texto.
-COORDS = {1: '14.8251043,-91.2253317'}
+COORDS = {
+    1: '14.8250556,-91.2229444',
+    3: '14.8246389,-91.2303611',
+    4: '14.9480556,-91.2283333',
+    5: '14.9115556,-91.3668333',
+    6: '14.9319722,-91.9155833',
+    7: '14.832722,-91.246428',
+    8: '15.6563611,-91.4337222',
+    9: '15.5980556,-91.4473611',
+}
 
 
 def agencias(request):
@@ -358,7 +370,9 @@ def agencias(request):
     for a in AGENCIAS:
         dest = COORDS.get(a['n']) or f"Cooperativa COPEBA {a['dir']}, Guatemala"
         q = quote(dest)
+        tel = ATENCION_CLIENTE.get(a['nombre'], WHATSAPP[3:])
         items.append({**a,
+            'tel': f'{tel[:4]}-{tel[4:]}', 'wa': f'502{tel}',
             'gmaps': f'https://www.google.com/maps/dir/?api=1&destination={q}',
             'amaps': f'https://maps.apple.com/?daddr={q}',
             'embed': f'https://maps.google.com/maps?q={q}&z=15&output=embed',

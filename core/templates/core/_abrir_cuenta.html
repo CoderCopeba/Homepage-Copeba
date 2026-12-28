@@ -9,6 +9,6 @@
         {% for a in atencion %}<option value="{{ a.wa }}">{{ a.agencia }}</option>{% endfor %}
       </select>
     </div>
-    <a href="#" target="_blank" rel="noopener" class="btn btn-green abrir-ir is-off" aria-disabled="true"><svg><use href="#i-wa"/></svg>Continuar en WhatsApp</a>
+    <a href="#" target="_blank" rel="noopener" class="btn {{ clase|default:'btn-green' }} abrir-ir is-off" aria-disabled="true"><svg><use href="#i-wa"/></svg>Continuar en WhatsApp</a>
   </div>
 </div>
