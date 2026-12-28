@@ -97,7 +97,7 @@
     </div>
     <div class="principios">
       {% for p in principios %}
-      <div class="principio reveal" data-anim="up" data-delay="{% widthratio forloop.counter0 1 100 %}"><span class="pr-n">{{ forloop.counter }}</span><div><h4>{{ p.titulo }}</h4><p>{{ p.desc }}</p></div></div>
+      <div class="principio reveal" data-anim="up" data-delay="{% widthratio forloop.counter0 1 100 %}"><div><h4><span class="pr-n">{{ forloop.counter }}.</span> {{ p.titulo }}</h4><p>{{ p.desc }}</p></div></div>
       {% endfor %}
     </div>
   </div>

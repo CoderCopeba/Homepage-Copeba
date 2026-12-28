@@ -1,0 +1,46 @@
+{% load static %}
+{# Promoción de la app COPEBA. Se usa en Inicio y en Tarjetas VISA. #}
+<section class="section" id="app">
+  <div class="container">
+    <div class="app-soon reveal" data-anim="zoom">
+      <div class="app-soon-txt">
+        <span class="promo-tag">Banca en línea · Nueva</span>
+        <h2>Descarga la app COPEBA</h2>
+        <p>Consulta tus ahorros y créditos, revisa tus movimientos y controla tu tarjeta desde tu teléfono, con la seguridad de COPEBA.</p>
+        <ul class="app-soon-list">
+          <li><svg><use href="#i-check"/></svg>Saldos y movimientos</li>
+          <li><svg><use href="#i-check"/></svg>Pagos de préstamos</li>
+          <li><svg><use href="#i-check"/></svg>Control de tu tarjeta</li>
+          <li><svg><use href="#i-check"/></svg>Y mucho más</li>
+        </ul>
+        <div class="store-btns">
+          <a href="{{ app_play }}" target="_blank" rel="noopener" class="btn btn-yellow store-btn"><svg><use href="#i-play"/></svg><span><small>Disponible en</small>Google Play</span></a>
+          <span class="btn btn-ghost-light store-btn is-soon" aria-disabled="true"><svg><use href="#i-apple"/></svg><span><small>Muy pronto en</small>App Store</span></span>
+        </div>
+        <p class="app-soon-nota"><svg><use href="#i-pin"/></svg>Tu usuario se activa en tu agencia: visítanos con tu DPI y te ayudamos a configurarla.</p>
+      </div>
+      <div class="app-soon-phone" aria-hidden="true">
+        <div class="phone">
+          <span class="phone-notch"></span>
+          <div class="phone-screen">
+            <div class="ph-top"><img src="{% static 'core/img/logo.png' %}" alt=""><span class="ph-bell"></span></div>
+            <small class="ph-hi">Hola, asociado 👋</small>
+            <div class="ph-balance">
+              <small>Saldo disponible</small>
+              <b>Q ••••••</b>
+              <span class="ph-card"></span><svg class="ph-quetzal" aria-hidden="true"><use href="#i-quetzal"/></svg>
+            </div>
+            <div class="ph-actions">
+              <span><i><svg><use href="#i-piggy"/></svg></i>Ahorro</span>
+              <span><i><svg><use href="#i-credit"/></svg></i>Créditos</span>
+              <span><i><svg><use href="#i-card"/></svg></i>Tarjeta</span>
+              <span><i><svg><use href="#i-pin"/></svg></i>Agencias</span>
+            </div>
+            <div class="ph-list"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <span class="ph-badge">¡Ya disponible!</span>
+      </div>
+    </div>
+  </div>
+</section>

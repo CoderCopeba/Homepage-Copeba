@@ -16,3 +16,12 @@ def static_version(request):
     except OSError:
         v = 0
     return {'static_v': str(v)}
+
+
+# Enlaces de la app COPEBA (acceso anticipado; revisar si cambia al lanzarla para todos).
+APP_PLAY = 'https://play.google.com/store/apps/details?id=com.sdg.appcopeba'
+APP_IOS = ''  # vacío mientras no esté en App Store
+
+
+def app_links(request):
+    return {'app_play': APP_PLAY, 'app_ios': APP_IOS}

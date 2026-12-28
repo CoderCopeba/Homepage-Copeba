@@ -1,0 +1,32 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sin conexión | Cooperativa COPEBA, R.L.</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:1.5rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#13251a;
+    background:radial-gradient(420px 260px at 0% 0%,rgba(0,153,0,.07),transparent 70%),radial-gradient(360px 240px at 100% 10%,rgba(255,248,0,.1),transparent 65%),#f5faf5}
+  .box{max-width:420px;width:100%;text-align:center;background:#fff;border-radius:28px;padding:2.4rem 1.8rem;box-shadow:0 20px 50px rgba(0,40,0,.12)}
+  img{height:52px;width:auto;margin-bottom:1.6rem}
+  .ic{width:84px;height:84px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;background:#eef8ee}
+  .ic svg{width:44px;height:44px;fill:none;stroke:#009900;stroke-width:2;stroke-linecap:round}
+  h1{font-size:1.5rem;margin-bottom:.6rem;color:#001c6b}
+  p{color:#5b6b60;line-height:1.55;margin-bottom:1.6rem}
+  button{border:0;border-radius:999px;padding:.95rem 1.8rem;font:700 1rem system-ui,sans-serif;background:#009900;color:#fff;cursor:pointer;width:100%}
+  small{display:block;margin-top:1.2rem;color:#7a877e}
+  a{color:#009900;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <main class="box">
+    <img src="{% static 'core/img/logo.png' %}" alt="Cooperativa COPEBA, R.L.">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="#009900"/><path d="M3 3l18 18" stroke="#c62828"/></svg></div>
+    <h1>Sin conexión a internet</h1>
+    <p>No fue posible cargar la página. Verificar la conexión de datos o Wi-Fi e intentar de nuevo; la página se recargará sola al recuperar la señal.</p>
+    <button onclick="location.reload()">Reintentar</button>
+    <small>¿Ayuda? PBX <a href="tel:+50279631100">7963-1100</a></small>
+  </main>
+  <script>addEventListener('online', () => location.reload());</script>
+</body>
+</html>

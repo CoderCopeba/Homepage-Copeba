@@ -179,3 +179,28 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   });
 });
+
+// Botón "Descargar": en iPhone/iPad lleva a App Store (o a la sección de la app si aún no está)
+document.addEventListener('DOMContentLoaded', () => {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) return;
+  document.querySelectorAll('[data-store]').forEach((a) => {
+    a.href = a.dataset.ios;
+    if (a.dataset.ios.startsWith('/')) a.removeAttribute('target');
+  });
+});
+
+// Sin conexión: registra el service worker y avisa si se cae el internet
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+(() => {
+  const bar = document.createElement('div');
+  bar.className = 'net-bar'; bar.setAttribute('role', 'status'); bar.hidden = true;
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(bar));
+  const show = (on) => {
+    bar.textContent = on ? 'Conexión restablecida' : 'Sin conexión a internet. Verificar datos o Wi-Fi.';
+    bar.classList.toggle('ok', on); bar.hidden = false;
+    clearTimeout(bar._t); if (on) bar._t = setTimeout(() => (bar.hidden = true), 2500);
+  };
+  addEventListener('offline', () => show(false));
+  addEventListener('online', () => show(true));
+})();

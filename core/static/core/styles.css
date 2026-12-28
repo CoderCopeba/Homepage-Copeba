@@ -807,3 +807,159 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;margin:.3rem 0 .8rem}
 .cta-band:has(.srv-grid){flex-direction:column;align-items:stretch}
 @media (max-width:760px){.srv-grid{grid-template-columns:repeat(2,1fr)}}
 .sim-linea{max-width:340px}
+/* Botones de la barra: misma altura */
+.nav-cta{height:46px;padding:0 1.1rem;font-size:.92rem;display:inline-flex;align-items:center;gap:.45rem}
+.nav-app{padding:0 .95rem}
+.nav-app-iso{height:24px}
+.nav-dl svg{width:1.05em;height:1.05em}
+@media (max-width:1240px){.nav-app .nav-app-txt,.nav-dl span{display:none}.nav-dl{padding:0 .9rem}}
+/* PBX con llamada directa */
+.pill-tel{text-decoration:none;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pill-tel svg{color:var(--green)}
+.pill-tel:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.1)}
+@media (max-width:760px){.pill-tel{padding:.7rem 1.1rem;font-size:1rem}}
+/* Banda de título tipo tarjeta (Promo doble) */
+.promo-band{display:inline-flex;align-items:center;gap:.8rem;padding:.85rem 1.4rem .85rem 1rem;margin-bottom:1.1rem;border-radius:16px;
+  background:linear-gradient(110deg,#009900 0%,#007a00 45%,#001c6b 100%);color:#fff;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.18);position:relative;overflow:hidden}
+.promo-band b{color:#fff800;font-weight:900}
+.promo-band::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:#fff800;opacity:.25}
+.promo-band-chip{width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,#ffe27a,#d4a017);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15);flex-shrink:0}
+/* Tarjeta grande en la sección VISA */
+.vcard-big{width:min(100%,460px);margin:auto}
+/* Botones de tienda */
+.store-btn{gap:.6rem;text-align:left;line-height:1.1}
+.store-btn span{display:grid}
+.store-btn small{font-size:.68rem;font-weight:600;opacity:.8}
+.store-btn svg{width:1.4em;height:1.4em}
+.btn-ghost-light{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.2)}
+.store-btn.is-soon{cursor:default;opacity:.85}
+.app-soon-nota{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.92rem;color:#fff800;font-weight:600}
+.app-soon-nota svg{width:1.1em;height:1.1em;flex-shrink:0;fill:currentColor;margin-top:.15em}
+.app-box img{max-width:80px}
+@media (max-width:760px){.store-btns{flex-wrap:wrap}.store-btns .btn{flex:1 1 100%;justify-content:center}}
+.visa-img .vcard img.vcard-logo{width:44%;max-width:none;height:auto;border-radius:3cqw;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:none}
+.promo-band{white-space:nowrap;font-size:clamp(.85rem,1.6vw,1.1rem)}
+.foot-tel{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+/* Textos siempre visibles en los botones de la barra */
+.nav-app .nav-app-txt,.nav-dl span{display:inline!important}
+.nav-cta{font-size:.86rem;padding:0 .9rem}
+@media (max-width:1240px){.nav-links a{padding:.45rem .55rem;font-size:.86rem}.nav-cta{padding:0 .7rem;font-size:.8rem}}
+.nav-cta{white-space:nowrap}.nav-dl span{white-space:nowrap}
+/* Responsive real: nada se sale del ancho de la pantalla */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+@media (max-width:900px){
+  .js .reveal[data-anim="left"],.js .reveal[data-anim="right"]{transform:translateY(30px)}
+  .blob{max-width:100vw}
+  img,svg,video,iframe{max-width:100%}
+}
+/* Teléfono: fondo del encabezado casi blanco, como en la computadora */
+@media (max-width:760px){
+  .blob{display:none}
+  .hero{background:radial-gradient(420px 260px at 0% 0%,rgba(0,153,0,.06) 0%,transparent 70%),radial-gradient(360px 240px at 100% 10%,rgba(255,248,0,.08) 0%,transparent 65%),var(--bg)}
+}
+/* App COPEBA dentro del menú */
+.nav-applink{display:inline-flex!important;align-items:center;gap:.4rem;white-space:nowrap}
+.nav-applink img{height:20px;width:auto}
+.nav-links a{white-space:nowrap}
+/* Logo sin deformarse */
+.nav-logo{flex-shrink:0}
+.nav-logo img{height:46px;width:auto;max-width:none;object-fit:contain}
+@media (max-width:1180px){
+  .nav-inner{gap:.5rem}
+  .nav-logo img{height:38px}
+  .nav-links{gap:0}
+  .nav-links a{padding:.45rem .5rem;font-size:.82rem}
+  .nav-applink img{height:17px}
+  .nav-cta{padding:0 .75rem;font-size:.8rem;height:42px}
+}
+/* Aviso de conexión */
+.net-bar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:200;padding:.7rem 1.2rem;border-radius:999px;background:#c62828;color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 10px 25px rgba(0,0,0,.2);max-width:92vw;text-align:center;animation:asIn .3s}
+.net-bar.ok{background:var(--green)}
+/* Teléfono/tableta: solo logo y menú; los botones van dentro del menú */
+.nav-m-cta{display:none}
+@media (max-width:1000px){
+  .nav-cta{display:none!important}
+  .nav-links{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 50px rgba(0,40,0,.15)}
+  .nav-links::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+    background:radial-gradient(180px 120px at 0% 0%,rgba(0,153,0,.12),transparent 70%),radial-gradient(180px 120px at 100% 100%,rgba(255,248,0,.16),transparent 70%),radial-gradient(160px 100px at 100% 0%,rgba(0,28,107,.08),transparent 70%)}
+  .nav-links a{font-size:1rem;padding:.75rem 1rem}
+  .nav-m-cta{display:grid;gap:.6rem;margin-top:.6rem;padding-top:.8rem;border-top:1px solid rgba(0,0,0,.08)}
+  .nav-m-cta .btn{display:flex!important;justify-content:center;width:100%;color:#fff;font-size:1rem;padding:.85rem 1rem}
+  .nav-m-cta .btn-green{color:#fff}.nav-m-cta .btn-navy{color:#fff}
+}
+@media (max-width:1000px){.nav-m-cta .btn-green,.nav-m-cta .btn-green:hover{background:var(--green-d)}.nav-m-cta .btn-navy,.nav-m-cta .btn-navy:hover{background:var(--navy)}.nav-m-cta .btn{border-radius:999px}}
+@media (max-width:1000px){.nav-links{background:rgba(255,255,255,.93)}}
+/* Teléfono: requisitos en cuadros de dos */
+@media (max-width:700px){
+  .req-grid,.req-grid-3{grid-template-columns:1fr 1fr!important;gap:.7rem}
+  .req{flex-direction:column;align-items:flex-start;gap:.6rem;padding:1rem;text-align:left}
+  .req strong{font-size:.95rem;line-height:1.25}
+  .req span{font-size:.8rem;line-height:1.35}
+  .req-icon{width:44px;height:44px}
+}
+/* Botones de cada línea de crédito: centrados y siempre a la par */
+.cr-actions{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;flex-wrap:nowrap}
+.cr-actions .btn{justify-content:center;width:100%;white-space:nowrap}
+@media (max-width:420px){.cr-actions .btn{padding-left:.6rem;padding-right:.6rem;font-size:.88rem}}
+/* Requisitos de 3 (Créditos): en teléfono vuelven a lista para no dejar huecos */
+@media (max-width:700px){
+  .req-grid-3{grid-template-columns:1fr!important}
+  .req-grid-3 .req{flex-direction:row;align-items:center;gap:1rem;padding:1.1rem 1.2rem}
+  .req-grid-3 .req span{font-size:.88rem;line-height:1.4}
+}
+/* Mapa de agencias: siempre a todo el ancho de su tarjeta */
+.ag-map{display:flex;flex-direction:column;align-self:start;height:auto!important;min-height:0!important}
+.ag-map iframe{width:100%!important;max-width:none;height:320px;flex:none}
+@media (max-width:1000px){.ag-map{position:static!important}.ag-map iframe{height:280px}}
+/* Otros servicios en teléfono: cuadros compactos que caben en pantallas angostas */
+@media (max-width:760px){
+  .cta-band:has(.srv-grid){padding:1.6rem 1rem}
+  .srv-grid{grid-template-columns:1fr 1fr;gap:.6rem;min-width:0}
+  .srv{min-width:0;padding:.9rem .5rem;gap:.45rem;border-radius:16px}
+  .srv b{font-size:.82rem;line-height:1.25}
+  .srv-ic{width:64px;height:64px;border-radius:16px}
+  .srv-ic svg{width:48px;height:48px}
+}
+/* Promo de tarjetas: nada se sale del recuadro en teléfono */
+.promo>*{min-width:0}
+@media (max-width:1000px){.promo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .promo-band{white-space:normal;font-size:.85rem;padding:.7rem 1rem .7rem .8rem;gap:.6rem;max-width:100%}
+  .promo-band-chip{width:26px;height:20px}
+  .promo h1{font-size:clamp(1.7rem,8vw,2.3rem);overflow-wrap:break-word}
+  .vcards{max-width:100%;padding-bottom:3.5rem}
+  .vcards .vcard{max-width:82%}
+  .vcards .vcard-credito{width:74%}
+}
+/* Principios: número dentro del título, estilo libro */
+.principio{display:block;padding:1.4rem 1.5rem}
+.principio .pr-n{display:inline;width:auto;height:auto;background:none;border-radius:0;color:var(--green-d);font-weight:900;font-size:1em;margin-right:.15rem}
+.principio h4{line-height:1.35}
+@media (max-width:700px){.principio{padding:1.1rem 1.2rem}.principio p{line-height:1.6}}
+.principio .pr-n{font-size:1.45em;line-height:1;vertical-align:-.08em;margin-right:.25rem}
+/* Barra: botones juntos a la derecha y logo más grande */
+@media (min-width:1001px){
+  .nav-inner{justify-content:flex-start;gap:.5rem}
+  .nav-links{margin-left:auto;margin-right:.3rem}
+  .nav-logo img{height:58px}
+}
+@media (min-width:1001px) and (max-width:1180px){.nav-logo img{height:48px}}
+@media (max-width:1000px){.nav-logo img{height:50px}}
+/* Separación blanca entre la última sección de color y el pie */
+main>section.visa:last-of-type{margin-bottom:4rem}
+/* Pie en teléfono: secciones en una línea que se acomoda, más compacto */
+.footer-grid a.foot-tel{display:inline-flex;margin:0;font-size:inherit}
+@media (max-width:700px){
+  .footer{padding:2.6rem 0 1.2rem}
+  .footer-grid{gap:1.6rem}
+  .foot-sec{display:flex;flex-wrap:wrap;gap:.45rem}
+  .foot-sec a{margin:0;padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.08);font-size:.82rem}
+}
+@media (max-width:700px){
+  .foot-sec{gap:.3rem 0}
+  .foot-sec a{padding:0;background:none;border-radius:0;font-size:.88rem}
+  .foot-sec a:not(:last-child)::after{content:"·";margin:0 .6rem;opacity:.5}
+}

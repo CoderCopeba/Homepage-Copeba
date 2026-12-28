@@ -36,7 +36,7 @@
     <aside class="ag-side">
       <div class="card ag-map reveal" data-anim="left">
         <div class="ag-map-head"><svg class="ic"><use href="#i-pin"/></svg><b id="mapName">{{ agencias.0.nombre }}</b></div>
-        <iframe id="agMap" src="{{ agencias.0.embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de la agencia"></iframe>
+        <iframe id="agMap" data-src="{{ agencias.0.embed }}" referrerpolicy="no-referrer-when-downgrade" title="Mapa de la agencia"></iframe>
       </div>
       <div class="card ag-help reveal" data-anim="left" data-delay="150">
         <img src="{% static 'core/img/foto-escritorio.jpg' %}" alt="Atención en agencia" loading="lazy">
@@ -66,6 +66,10 @@
 document.addEventListener('DOMContentLoaded', () => {
   const map = document.getElementById('agMap'), name = document.getElementById('mapName');
   const items = document.querySelectorAll('.ag-item');
+  // Si cambia mucho el ancho (girar el teléfono), se recarga el mapa para que se acomode
+  let w0 = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (map.src && Math.abs(innerWidth - w0) > 80) { w0 = innerWidth; map.src = map.src; } }, 400); });
+  // El mapa se carga cuando la página ya tiene su tamaño final (si no, Google lo dibuja pequeño)
+  addEventListener('load', () => setTimeout(() => { if (!map.src || map.src === 'about:blank' || map.src === location.href) map.src = map.dataset.src; }, 300));
   const pick = it => {
     items.forEach(i => i.classList.toggle('on', i === it));
     if (map.src !== it.dataset.embed) map.src = it.dataset.embed;

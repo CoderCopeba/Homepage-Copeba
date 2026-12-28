@@ -27,6 +27,8 @@ SECRET_KEY = 'django-insecure-b8pn(ps!h(@n5+!r7m-c$%oxuju5kcs%(9okciiz%gr6o@r5u=
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'  # en Vercel: DJANGO_DEBUG=0
 
 ALLOWED_HOSTS = ['.vercel.app', 'localhost', '127.0.0.1', 'testserver']
+if DEBUG:  # en local: permite abrir el sitio desde el teléfono en la misma red Wi-Fi
+    ALLOWED_HOSTS.append('*')
 CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
 
 
@@ -66,6 +68,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'core.context_processors.static_version',
+                'core.context_processors.app_links',
             ],
         },
     },

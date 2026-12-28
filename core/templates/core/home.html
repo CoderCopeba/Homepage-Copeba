@@ -7,7 +7,7 @@
   <div class="blob b3"></div>
   <div class="container hero-grid">
     <div class="hero-text">
-      <span class="pill reveal" data-anim="down"><svg><use href="#i-check"/></svg>Totonicapán · PBX 7963-1100</span>
+      <a href="tel:+50279631100" class="pill pill-tel reveal" data-anim="down"><svg><use href="#i-phone"/></svg>Llámanos · PBX 7963-1100</a>
       <h1 class="reveal" data-anim="up">Bienvenido a <br><span class="grad">tu Cooperativa</span></h1>
       <p class="hero-name reveal" data-anim="up" data-delay="100">Cooperativa Integral de Ahorro y Crédito Junelik K'aslik Tinimit Barraneché, R.L.</p>
       <p class="lead reveal" data-anim="up" data-delay="150">Impulsamos tus metas con créditos ágiles, ahorro seguro y respaldo cooperativo.</p>
@@ -48,7 +48,7 @@
 <section class="stats">
   <div class="container stats-grid">
     <div class="stat reveal" data-anim="up"><strong><span data-count="1990" data-plain>1990</span></strong><span>Al servicio desde</span></div>
-    <div class="stat reveal" data-anim="up" data-delay="100"><strong><span data-count="9">9</span></strong><span>Agencias</span></div>
+    <div class="stat reveal" data-anim="up" data-delay="100"><strong><span data-count="{{ num_agencias }}">{{ num_agencias }}</span></strong><span>Agencias</span></div>
     <div class="stat reveal" data-anim="up" data-delay="200"><strong>+<span data-count="2700">2,700</span></strong><span>Cajeros 5B con tu VISA</span></div>
     <div class="stat reveal" data-anim="up" data-delay="300"><strong>Hasta <span data-count="10">10</span>%</strong><span>Anual en plazo fijo</span></div>
   </div>
@@ -85,6 +85,8 @@
 </section>
 
 <!-- ASÓCIATE -->
+{% include 'core/_app_copeba.html' %}
+
 <section class="section section-tint" id="asociate">
   <div class="container split">
     <div class="reveal" data-anim="right">

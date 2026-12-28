@@ -9,4 +9,6 @@ urlpatterns = [
     path('visa/', views.visa, name='visa'),
     path('quienes-somos/', views.nosotros, name='nosotros'),
     path('asociate/', views.asociate, name='asociate'),
+    path('sin-conexion/', views.sin_conexion, name='sin_conexion'),
+    path('sw.js', views.service_worker, name='sw'),
 ]

@@ -130,13 +130,14 @@ def home(request):
         'requisitos': REQUISITOS,
         'beneficios': BENEFICIOS,
         'agencias': AGENCIAS,
+        'num_agencias': len(AGENCIAS),
         'respaldo': RESPALDO * 4,  # repetido: la mitad de la cinta debe ser más ancha que la pantalla
     })
 
 
 # ---------- Créditos ----------
 # Simulador: tasa anual de referencia (20%), cuota nivelada sobre saldo.
-TASA_ANUAL_REF = 20
+TASA_ANUAL_REF = 17  # anual; en la página se muestra mensual (17/12)
 MONTO_MAX_CREDITO = 1_000_000
 PLAZO_MAX_MESES = 120
 
@@ -188,15 +189,13 @@ def creditos(request):
         'beneficios': BENEFICIOS_CREDITO,
         'requisitos': REQUISITOS_CREDITO,
         'garantias': GARANTIAS_CREDITO,
-        'tasa_anual': TASA_ANUAL_REF,
+        'tasa_anual': TASA_ANUAL_REF, 'tasa_mensual': f'{TASA_ANUAL_REF / 12:.2f}',
         'monto_max': MONTO_MAX_CREDITO,
         'plazo_max': PLAZO_MAX_MESES,
         'asesores': asesores_por_agencia(),
     })
 
 
-# Enlace de la app COPEBA en la tienda: vacío mientras no esté publicada (se muestra "Próximamente").
-APP_COPEBA_URL = ''
 
 
 def visa(request):
@@ -209,7 +208,7 @@ def visa(request):
                                   f'Te avisaremos al {t.telefono[:4]}-{t.telefono[4:]} cuando puedas recogerla en {t.agencia}.')
         return redirect('/visa/#solicitar')
     return render(request, 'core/visa.html', {
-        'page': 'visa', 'whatsapp': WHATSAPP, 'form': form, 'app_url': APP_COPEBA_URL,
+        'page': 'visa', 'whatsapp': WHATSAPP, 'form': form,
     })
 
 
@@ -218,39 +217,31 @@ def visa(request):
 HISTORIA = [
     {'eyebrow': '11 de septiembre de 1990', 'titulo': 'Conoce nuestra historia', 'img': 'core/img/qs-primera-tienda.jpg',
      'alt': 'Primera tienda de la cooperativa con vecinos de Barraneché', 'parrafos': [
-        'Los fundadores se reunieron con el propósito de fundar una cooperativa en la comunidad, ya que en ese entonces no existía. Después de varias reuniones, los promotores de salud, junto con el estudiante practicante de medicina y el técnico de salud rural, se reunieron el 11 de septiembre con 27 vecinos de la comunidad para celebrar la primera asamblea general, y decidieron fundar una cooperativa de consumo diario básico.',
-        'El 16 de octubre de 1990 se instaló la primera venta de artículos de consumo básico, con un capital de tres mil quetzales (Q3,000.00) aportado por los 35 socios fundadores de la cooperativa. Se instaló en la casa de la asociada Manuela María Aguilar Tumax, donde permaneció 5 años.',
+        'Promotores de salud y vecinos de Barraneché celebraron la primera asamblea y fundaron una cooperativa de consumo básico. El 16 de octubre abrió su primera venta, con Q3,000.00 aportados por 35 socios fundadores, en la casa de la asociada Manuela María Aguilar Tumax.',
     ]},
     {'eyebrow': '1991 – 1993', 'titulo': 'Registro de la cooperativa', 'img': 'core/img/qs-registro-36.jpg',
-     'alt': "Actividad navideña frente a la Cooperativa Integral de Consumo Junelik K'aslik Tinimit", 'parrafos': [
-        'El 25 de abril de 1991 se inscribió en el Registro del Instituto Nacional de Cooperativas (INACOP), en la Ciudad Capital, bajo el número 175, libro 1, folio 175 de Inscripción de Cooperativas de Consumo.',
-        "El 6 de octubre de 1993 se compró un predio de terreno de una cuerda, con aportación adicional y préstamo de los asociados, donde se construyó la nueva sede central de la Cooperativa Integral de Ahorro y Crédito \"Junelik K'aslik Tinimit Barraneché\", R.L. (Pueblo siempre vivo), COPEBA, R.L.",
+     'alt': 'Directivos de COPEBA, R.L. en la celebración de sus 36 años', 'parrafos': [
+        'El 25 de abril de 1991 quedó inscrita en el INACOP como cooperativa de consumo. En 1993, con aportes y préstamos de los asociados, se compró el terreno donde hoy está la sede central.',
     ]},
     {'eyebrow': '1994 – 1995', 'titulo': 'Construcción de la cooperativa', 'img': 'core/img/qs-equipo-1994.jpg',
      'alt': 'Equipo de COPEBA frente a la sede', 'parrafos': [
-        'El 28 de noviembre de 1994 se inició la construcción del primer local de la cooperativa, con la colaboración de la directiva, asociados activos y algunos vecinos voluntarios de la comunidad, con material de adobe y techo de lámina. Se inauguró el 28 de febrero de 1995.',
-        'El 1 de junio de 1995 se trasladaron las ventas al nuevo local de la cooperativa.',
+        'Directivos, asociados y vecinos voluntarios levantaron el primer local, de adobe y lámina, inaugurado el 28 de febrero de 1995.',
     ]},
     {'eyebrow': '1997 – 1998', 'titulo': 'Volver a empezar', 'img': 'core/img/qs-1997.jpg',
      'alt': 'Ceremonia de inicio de la construcción de COPEBA, R.L.', 'parrafos': [
-        'El 29 de junio de 1997 un incendio consumió totalmente los bienes de la cooperativa; solo quedaron los inmuebles.',
-        'Pocos días después, el 3 de julio, las ventas se reiniciaron con una sola caja de gaseosas, galletas y tortrix, gracias al esfuerzo de directivos, socios y vecinos. El 18 de enero de 1998, con mano de obra voluntaria, el local volvió a levantarse.',
+        'En 1997 un incendio consumió todos los bienes de la cooperativa. Pocos días después las ventas se reiniciaron con una sola caja de productos y, en 1998, con mano de obra voluntaria, el local volvió a levantarse.',
     ]},
     {'eyebrow': '2013 – 2014', 'titulo': 'Cambio de actividad y nombre', 'img': 'core/img/qs-cambio-nombre.webp',
      'alt': 'Edificio de COPEBA, R.L.', 'parrafos': [
-        'El 13 de agosto de 2013 se sentó la primera piedra para la construcción del nuevo edificio de la cooperativa, dando trabajo directo e indirecto a 10 socios de la cooperativa por más de un año, hasta culminar con su inauguración.',
-        'El 30 de agosto de 2014 se realizó una asamblea general extraordinaria para tratar la reforma de los estatutos de la cooperativa. El motivo principal fue cambiar de actividad principal y de nombre: pasar de consumo diario a ahorro y crédito.',
-        "El cambio de actividad y nombre se publicó en el diario oficial y en otro de mayor circulación del país el 3 de septiembre de 2014. El 10 de octubre de 2014 se aprobó la adopción de estatutos, y quedó oficialmente registrada en INACOP, en la Ciudad Capital, en el libro 01, folio No. 133, registro No. 193, con el nombre Cooperativa Integral de Ahorro y Crédito \"Junelik K'aslik Tinimit Barraneché\", Responsabilidad Limitada, que se identifica como COPEBA, R.L.",
+        "En 2013 inició la construcción de un nuevo edificio y en 2014 la asamblea aprobó pasar de consumo a ahorro y crédito. Así nació la Cooperativa Integral de Ahorro y Crédito \"Junelik K'aslik Tinimit Barraneché\", R.L., COPEBA, R.L.",
     ]},
     {'eyebrow': '2021 – hoy', 'titulo': 'Más cerca de ti', 'img': 'core/img/qs-colaboradores.jpg',
      'alt': 'Equipo de colaboradores de COPEBA, R.L. frente a la agencia', 'parrafos': [
-        'Desde 2021 hemos abierto nuevas agencias en La Esperanza, Chimente, Totonicapán, San Rafael Pie de la Cuesta (San Marcos), La Concordia y San Pedro Soloma (Huehuetenango), además de una ventanilla con horario extendido de lunes a domingo.',
-        'Hoy celebramos 36 años al servicio de nuestros asociados y seguimos creciendo para llegar a más comunidades.',
+        'Hoy contamos con 8 agencias en Totonicapán, San Marcos y Huehuetenango, y celebramos 36 años al servicio de nuestros asociados.',
     ]},
     {'eyebrow': 'Una nueva etapa', 'titulo': 'Nuevo edificio corporativo', 'img': 'core/img/qs-edificio-real.jpg',
      'alt': 'Nuevo edificio corporativo de COPEBA, R.L.', 'parrafos': [
-        'Con la inauguración de este nuevo edificio, COPEBA, R.L. reafirma su compromiso de seguir creciendo y fortaleciéndose como una institución financiera sólida y confiable al servicio de su comunidad.',
-        'Este hito marca el inicio de una nueva etapa en la historia de la cooperativa, llena de oportunidades y desafíos que serán enfrentados con la misma pasión y determinación que han caracterizado a COPEBA, R.L. desde sus inicios.',
+        'Con este edificio, COPEBA, R.L. reafirma su compromiso de seguir creciendo como una institución sólida y confiable al servicio de su comunidad.',
     ]},
 ]
 
@@ -396,3 +387,15 @@ def asociate(request):
     return render(request, 'core/asociate.html', {
         'page': 'asociate', 'whatsapp': WHATSAPP, 'form': form, 'requisitos': REQUISITOS,
     })
+
+
+# ---------- Sin conexión ----------
+def sin_conexion(request):
+    return render(request, 'core/offline.html')
+
+
+def service_worker(request):
+    # Se sirve desde la raíz para que controle todo el sitio.
+    resp = render(request, 'core/sw.js', content_type='application/javascript')
+    resp['Cache-Control'] = 'no-cache'
+    return resp

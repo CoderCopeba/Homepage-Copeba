@@ -8,7 +8,7 @@
   <div class="container">
     <div class="promo reveal" data-anim="up">
       <div class="promo-txt">
-        <span class="promo-tag">Promo doble · Nuevas tarjetas</span>
+        <span class="promo-band"><span class="promo-band-chip"></span>Promo doble · <b>Nuevas tarjetas</b></span>
         <h1>Nuevas tarjetas con <em>el sello de COPEBA</em></h1>
         <p>Nuestra tarjeta de débito VISA estrena diseño propio y en 2027 llega también la <b>tarjeta de crédito COPEBA</b>. <b>¿Ya tienes tarjeta COPEBA? Cámbiala por la nueva totalmente gratis.</b> Y si aún no tienes, solicítala aquí.</p>
         <a href="#solicitar" class="btn btn-yellow"><svg><use href="#i-card"/></svg>Solicitar mi tarjeta</a>
@@ -124,11 +124,20 @@
   </div>
 </section>
 
-<!-- VISA + FEDEAPP -->
+<!-- VISA + APP COPEBA -->
 <section class="section visa" id="visa">
   <div class="container split">
     <div class="visa-img reveal" data-anim="right">
-      <img src="{% static 'core/img/tarjeta.jpg' %}" alt="Tarjeta de Débito VISA COPEBA" class="float" loading="lazy">
+      <div class="vcard vcard-big float" role="img" aria-label="Nueva tarjeta de débito VISA de COPEBA">
+        <img src="{% static 'core/img/logo.png' %}" alt="" class="vcard-logo">
+        <span class="vcard-tipo">Débito</span>
+        <span class="vcard-circ"></span>
+        <svg class="vcard-quetzal" aria-hidden="true"><use href="#i-quetzal"/></svg>
+        <span class="vcard-chip"></span>
+        <span class="vcard-num">•••• •••• •••• ••••</span>
+        <span class="vcard-nom">Asociado COPEBA</span>
+        <span class="vcard-visa">VISA</span>
+      </div>
     </div>
     <div class="reveal" data-anim="left">
       <span class="eyebrow light">Tarjeta de Débito VISA</span>
@@ -140,69 +149,24 @@
         <li><svg><use href="#i-check"/></svg>Paga de forma rápida, segura y fácil</li>
       </ul>
       <div class="app-box">
-        <img src="{% static 'core/img/fedeapp.png' %}" alt="App FEDEAPP" loading="lazy">
+        <img src="{% static 'core/img/isotipo.png' %}" alt="" loading="lazy">
         <div>
-          <strong>Ten el control total con FEDEAPP</strong>
-          <p>Consulta saldos, paga préstamos, transfiere a cuentas COPEBA y controla tu tarjeta.</p>
+          <strong>Controla tu tarjeta con la app COPEBA</strong>
+          <p>Consulta saldos, paga préstamos y bloquea o desbloquea tu tarjeta desde tu teléfono.</p>
           <div class="store-btns">
-            <a href="https://play.google.com/store/apps/details?id=com.app.fedecope_app&hl=es_GT" target="_blank" rel="noopener" class="btn btn-yellow">Google Play</a>
-            <a href="https://apps.apple.com/gt/app/id6736670121" target="_blank" rel="noopener" class="btn btn-yellow">App Store</a>
+            <a href="{{ app_play }}" target="_blank" rel="noopener" class="btn btn-yellow"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a href="{% url 'home' %}#app" class="btn btn-ghost-light">Conocer la app</a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BANCA EN LÍNEA: APP COPEBA (próximamente) -->
-<section class="section" id="app">
-  <div class="container">
-    <div class="app-soon reveal" data-anim="zoom">
-      <div class="app-soon-txt">
-        <span class="promo-tag">Banca en línea · Próximamente</span>
-        <h2>Descarga la app COPEBA</h2>
-        <p>Con el <b>año nuevo 2027 se vienen cosas nuevas</b>: nuestra propia app, las nuevas tarjetas de débito y crédito, y mucho más para que manejes tus ahorros y créditos desde tu teléfono.</p>
-        <ul class="app-soon-list">
-          <li><svg><use href="#i-check"/></svg>App COPEBA</li>
-          <li><svg><use href="#i-check"/></svg>Nueva tarjeta de débito</li>
-          <li><svg><use href="#i-check"/></svg>Tarjeta de crédito</li>
-          <li><svg><use href="#i-check"/></svg>Y mucho más</li>
-        </ul>
-        {% if app_url %}
-        <a href="{{ app_url }}" target="_blank" rel="noopener" class="btn btn-yellow">Descargar la app COPEBA</a>
-        {% else %}
-        <div class="store-btns">
-          <span class="btn btn-yellow btn-app" aria-disabled="true"><svg><use href="#i-phoneapp"/></svg>Google Play</span>
-          <span class="btn btn-yellow btn-app" aria-disabled="true"><svg><use href="#i-phoneapp"/></svg>App Store</span>
-        </div>
-        <small class="app-soon-nota">Disponible a partir de 2027</small>
-        {% endif %}
-      </div>
-      <div class="app-soon-phone" aria-hidden="true">
-        <div class="phone">
-          <span class="phone-notch"></span>
-          <div class="phone-screen">
-            <div class="ph-top"><img src="{% static 'core/img/logo.png' %}" alt=""><span class="ph-bell"></span></div>
-            <small class="ph-hi">Hola, asociado 👋</small>
-            <div class="ph-balance">
-              <small>Saldo disponible</small>
-              <b>Q ••••••</b>
-              <span class="ph-card"></span><svg class="ph-quetzal" aria-hidden="true"><use href="#i-quetzal"/></svg>
-            </div>
-            <div class="ph-actions">
-              <span><i><svg><use href="#i-piggy"/></svg></i>Ahorro</span>
-              <span><i><svg><use href="#i-credit"/></svg></i>Créditos</span>
-              <span><i><svg><use href="#i-card"/></svg></i>Tarjeta</span>
-              <span><i><svg><use href="#i-pin"/></svg></i>Agencias</span>
-            </div>
-            <div class="ph-list"><span></span><span></span><span></span></div>
-          </div>
-        </div>
-        <span class="ph-badge">Llega en 2027</span>
-      </div>
-    </div>
-  </div>
-</section>
+{% comment %} Promoción de la app COPEBA: se quitó de esta página (queda en Inicio). Para volver a mostrarla, borrar este comentario. {% endcomment %}{% comment %}
+{% include 'core/_app_copeba.html' %}
+{% endcomment %}
 
 {% endblock %}
 
